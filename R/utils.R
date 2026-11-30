@@ -121,6 +121,10 @@ parse_cli_formula = function(formula, data, env = parent.frame()) {
              "#8491B4", "#91D1C2", "#DC0000", "#7E6148"),
   science = c("#3B4992", "#EE0000", "#008B45", "#631879", "#008280",
               "#BB0021", "#5F559B", "#A20056", "#808180"),
+  cell = c("#D81B60", "#00B4D8", "#FB8500", "#1D3557", "#2A9D8F",
+           "#E76F51", "#8338EC", "#3A86FF"),
+  scifig = c("#56B4E9", "#D55E00", "#0072B2", "#E69F00", "#009E73",
+             "#CC79A7", "#F0E442", "#000000"),
 
   # --- Accessibility-focused palettes ---
   pathology = c("#0F4D92", "#D55E00"),

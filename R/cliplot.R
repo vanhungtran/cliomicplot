@@ -88,6 +88,7 @@ cliplot.default = function(
     by        = NULL,
     by_name   = NULL,
     facet     = NULL,
+    preset    = NULL,
     palette   = NULL,
     theme     = NULL,
     title     = NULL,
@@ -110,6 +111,13 @@ cliplot.default = function(
 ) {
 
   dots = list(...)
+
+  # ---- Preset resolution: maps preset to theme and palette ----
+  act_preset <- preset %||% dots[["preset"]]
+  if (!is.null(act_preset)) {
+    if (is.null(theme)) theme <- act_preset
+    if (is.null(palette)) palette <- act_preset
+  }
 
   # ---- Build settings environment (inspired by tinyplot) ----
   settings = new.env(parent = emptyenv())
@@ -235,7 +243,8 @@ cliplot.default = function(
     }
 
     # ---- Apply color palette ----
-    if (!is.null(settings$by)) {
+    types_with_custom_scales <- c("module_compare", "cross_network", "module_overlap", "heatmap", "bubble_heatmap", "correlation", "sharing_heatmap", "bubble_matrix", "env_network")
+    if (!is.null(settings$by) && !(settings$type_name %in% types_with_custom_scales)) {
       p = apply_palette(p, settings)
     }
 
@@ -322,6 +331,7 @@ cliplot.formula = function(
     type      = NULL,
     by        = NULL,
     facet     = NULL,
+    preset    = NULL,
     palette   = NULL,
     theme     = NULL,
     title     = NULL,
@@ -375,6 +385,7 @@ cliplot.formula = function(
     by       = if (is_surv) parsed$x else (parsed$by %||% by),
     by_name  = parsed$by_name,
     facet    = facet,
+    preset   = preset,
     palette  = palette,
     theme    = theme,
     title    = title,

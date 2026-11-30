@@ -57,8 +57,8 @@ type_volcano = function(
     point_alpha  = 0.72,
     label_genes  = NULL,
     max_overlaps = 25,
-    up_color     = "#D73027",
-    down_color   = "#2B6CB0",
+    up_color     = NULL,
+    down_color   = NULL,
     ns_color     = "#A8B0BA",
     cutoff_region_alpha = 0.045,
     show_threshold_labels = TRUE,
@@ -118,9 +118,38 @@ type_volcano = function(
       df = settings$volcano_data
       if (is.null(df)) return(ggplot2::ggplot())
 
+      # Resolve palette-aware colors if not explicitly overridden
+      u_col = settings$up_color
+      d_col = settings$down_color
+      if (is.null(u_col) || is.null(d_col)) {
+        pal_nm = settings$palette %||% "nature"
+        if (pal_nm == "science") {
+          u_col = u_col %||% "#EE0000"
+          d_col = d_col %||% "#3B4992"
+        } else if (pal_nm == "lancet") {
+          u_col = u_col %||% "#ED0000"
+          d_col = d_col %||% "#00468B"
+        } else if (pal_nm == "cell") {
+          u_col = u_col %||% "#D81B60"
+          d_col = d_col %||% "#00B4D8"
+        } else if (pal_nm == "nejm") {
+          u_col = u_col %||% "#BC3C29"
+          d_col = d_col %||% "#0072B5"
+        } else if (pal_nm %in% c("scifig", "pathology")) {
+          u_col = u_col %||% "#D55E00"
+          d_col = d_col %||% "#0072B2"
+        } else if (pal_nm == "nature") {
+          u_col = u_col %||% "#E64B35"
+          d_col = d_col %||% "#4DBBD5"
+        } else {
+          u_col = u_col %||% "#D73027"
+          d_col = d_col %||% "#2B6CB0"
+        }
+      }
+
       sig_colors = c(
-        "Up"   = settings$up_color,
-        "Down" = settings$down_color,
+        "Up"   = u_col,
+        "Down" = d_col,
         "NS"   = settings$ns_color
       )
 

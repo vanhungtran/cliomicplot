@@ -108,97 +108,106 @@ theme_cli_nature = function(base_size = 10, base_family = "") {
 #' @return A ggplot2 theme.
 #' @export
 theme_cli_science = function(base_size = 10, base_family = "") {
-  # Science/AAAS style
+  # Science/AAAS style: 4-sided closed neatline box frame, no grid, outward ticks
   theme_cli_minimal(base_size, base_family) +
     ggplot2::theme(
-      text             = ggplot2::element_text(color = "black"),
-      axis.line        = ggplot2::element_line(color = "black", linewidth = 0.5),
-      axis.ticks       = ggplot2::element_line(color = "black", linewidth = 0.5),
-      axis.ticks.length = ggplot2::unit(1.5, "pt"),
-      axis.text        = ggplot2::element_text(size = 7, color = "black"),
-      axis.title       = ggplot2::element_text(size = 7.5, color = "black"),
-      plot.title       = ggplot2::element_text(size = 9, face = "bold", hjust = 0),
-      plot.subtitle    = ggplot2::element_text(size = 8, hjust = 0, color = "grey40"),
-      plot.margin      = ggplot2::margin(5, 5, 5, 5),
-      panel.grid.major = ggplot2::element_blank(),
-      panel.grid.minor = ggplot2::element_blank(),
+      text              = ggplot2::element_text(color = "black"),
+      panel.border      = ggplot2::element_rect(color = "#1A1A1A", fill = NA, linewidth = 0.55),
+      axis.line         = ggplot2::element_blank(),
+      axis.ticks        = ggplot2::element_line(color = "#1A1A1A", linewidth = 0.45),
+      axis.ticks.length = ggplot2::unit(2.5, "pt"),
+      axis.text         = ggplot2::element_text(size = 7.5, color = "black"),
+      axis.title        = ggplot2::element_text(size = 8, face = "bold", color = "black"),
+      plot.title        = ggplot2::element_text(size = 9.5, face = "bold", hjust = 0),
+      plot.subtitle     = ggplot2::element_text(size = 8, hjust = 0, color = "grey35"),
+      plot.margin       = ggplot2::margin(5, 5, 5, 5),
+      panel.grid.major  = ggplot2::element_blank(),
+      panel.grid.minor  = ggplot2::element_blank(),
       legend.background = ggplot2::element_blank(),
-      legend.key       = ggplot2::element_blank(),
-      legend.text      = ggplot2::element_text(size = 7, color = "black"),
-      legend.title     = ggplot2::element_text(size = 7, face = "bold", color = "black"),
-      legend.key.size  = ggplot2::unit(0.4, "cm"),
-      strip.background = ggplot2::element_blank(),
-      strip.text       = ggplot2::element_text(size = 7.5, face = "bold", color = "black")
+      legend.key        = ggplot2::element_blank(),
+      legend.text       = ggplot2::element_text(size = 7, color = "black"),
+      legend.title      = ggplot2::element_text(size = 7.5, face = "bold", color = "black"),
+      legend.key.size   = ggplot2::unit(0.4, "cm"),
+      strip.background  = ggplot2::element_blank(),
+      strip.text        = ggplot2::element_text(size = 7.5, face = "bold", color = "black")
     )
 }
 
 #' New England Journal of Medicine (NEJM) Theme
-#' @description Clean clinical trial typography with subtle horizontal reference lines.
+#' @description Clean clinical trial typography with subtle horizontal reference lines and centered title.
 #' @inheritParams theme_cli_bw
 #' @return A ggplot2 theme.
 #' @export
 theme_cli_nejm = function(base_size = 10, base_family = "") {
-  # NEJM style
+  # NEJM style: Centered title, open axes with subtle horizontal reference lines
   theme_cli_minimal(base_size, base_family) +
     ggplot2::theme(
-      axis.line        = ggplot2::element_line(color = "black", linewidth = 0.4),
-      axis.ticks       = ggplot2::element_line(color = "black", linewidth = 0.4),
-      axis.text        = ggplot2::element_text(size = 8, color = "black"),
-      axis.title       = ggplot2::element_text(size = 9),
-      plot.title       = ggplot2::element_text(size = 10, face = "bold", hjust = 0.5),
-      panel.grid.major = ggplot2::element_line(linewidth = 0.2, color = "grey95"),
-      legend.text      = ggplot2::element_text(size = 8),
-      legend.title     = ggplot2::element_text(size = 8, face = "bold"),
-      strip.text       = ggplot2::element_text(size = 9, face = "bold")
+      axis.line          = ggplot2::element_line(color = "black", linewidth = 0.4),
+      axis.ticks         = ggplot2::element_line(color = "black", linewidth = 0.4),
+      axis.text          = ggplot2::element_text(size = 8, color = "black"),
+      axis.title         = ggplot2::element_text(size = 9),
+      plot.title         = ggplot2::element_text(size = 10, face = "bold", hjust = 0.5),
+      plot.subtitle      = ggplot2::element_text(size = 8.5, hjust = 0.5, color = "grey30"),
+      panel.grid.major.y = ggplot2::element_line(linewidth = 0.25, color = "#EDEDED"),
+      panel.grid.major.x = ggplot2::element_blank(),
+      panel.grid.minor   = ggplot2::element_blank(),
+      legend.text        = ggplot2::element_text(size = 8),
+      legend.title       = ggplot2::element_text(size = 8, face = "bold"),
+      strip.text         = ggplot2::element_text(size = 9, face = "bold")
     )
 }
 
 #' The Lancet Theme
-#' @description Classic clinical journal typography with subtle grid lines.
+#' @description Classic clinical journal typography with thin editorial axes and horizontal reference grid lines.
 #' @inheritParams theme_cli_bw
 #' @return A ggplot2 theme.
 #' @export
 theme_cli_lancet = function(base_size = 10, base_family = "") {
-  # The Lancet style
+  # The Lancet style: Thin editorial axes, horizontal rules, no vertical grid
   theme_cli_minimal(base_size, base_family) +
     ggplot2::theme(
-      axis.line        = ggplot2::element_line(color = "black", linewidth = 0.3),
-      axis.ticks       = ggplot2::element_line(color = "black", linewidth = 0.3),
-      axis.text        = ggplot2::element_text(size = 8, color = "black"),
-      axis.title       = ggplot2::element_text(size = 9),
-      plot.title       = ggplot2::element_text(size = 10, face = "bold", hjust = 0),
-      panel.grid.major = ggplot2::element_line(linewidth = 0.2, color = "grey95"),
-      legend.text      = ggplot2::element_text(size = 8),
-      legend.title     = ggplot2::element_text(size = 8, face = "bold"),
-      strip.text       = ggplot2::element_text(size = 9, face = "bold")
+      axis.line          = ggplot2::element_line(color = "#333333", linewidth = 0.35),
+      axis.ticks         = ggplot2::element_line(color = "#333333", linewidth = 0.35),
+      axis.ticks.length  = ggplot2::unit(2, "pt"),
+      axis.text          = ggplot2::element_text(size = 8, color = "#222222"),
+      axis.title         = ggplot2::element_text(size = 8.5, color = "#222222"),
+      plot.title         = ggplot2::element_text(size = 10, face = "bold", hjust = 0),
+      plot.subtitle      = ggplot2::element_text(size = 8.5, hjust = 0, color = "grey35"),
+      panel.grid.major.y = ggplot2::element_line(linewidth = 0.35, color = "#E2E6EA", linetype = "solid"),
+      panel.grid.major.x = ggplot2::element_blank(),
+      panel.grid.minor   = ggplot2::element_blank(),
+      legend.text        = ggplot2::element_text(size = 8),
+      legend.title       = ggplot2::element_text(size = 8, face = "bold"),
+      strip.text         = ggplot2::element_text(size = 8.5, face = "bold")
     )
 }
 
 #' Cell Press Theme
-#' @description Structured open axes and compact labels conforming to Cell and Molecular Cell guidelines.
+#' @description Structured open axes with heavy authoritative rules conforming to Cell and Molecular Cell guidelines.
 #' @inheritParams theme_cli_bw
 #' @return A ggplot2 theme.
 #' @export
 theme_cli_cell = function(base_size = 10, base_family = "") {
-  # Cell Press style
+  # Cell Press style: Authoritative open L-frame with heavy axes (0.85pt), bold hierarchy
   theme_cli_minimal(base_size, base_family) +
     ggplot2::theme(
-      text             = ggplot2::element_text(color = "black"),
-      axis.line        = ggplot2::element_line(color = "black", linewidth = 0.5),
-      axis.ticks       = ggplot2::element_line(color = "black", linewidth = 0.5),
-      axis.ticks.length = ggplot2::unit(1.5, "pt"),
-      axis.text        = ggplot2::element_text(size = 7, color = "black"),
-      axis.title       = ggplot2::element_text(size = 7.5, color = "black"),
-      plot.title       = ggplot2::element_text(size = 9, face = "bold", hjust = 0),
-      panel.grid.major = ggplot2::element_blank(),
-      panel.grid.minor = ggplot2::element_blank(),
+      text              = ggplot2::element_text(color = "black"),
+      axis.line         = ggplot2::element_line(color = "#111111", linewidth = 0.85),
+      axis.ticks        = ggplot2::element_line(color = "#111111", linewidth = 0.85),
+      axis.ticks.length = ggplot2::unit(3, "pt"),
+      axis.text         = ggplot2::element_text(size = 7.5, color = "black"),
+      axis.title        = ggplot2::element_text(size = 8, face = "bold", color = "black"),
+      plot.title        = ggplot2::element_text(size = 9.5, face = "bold", hjust = 0),
+      plot.subtitle     = ggplot2::element_text(size = 8, hjust = 0, color = "grey30"),
+      panel.grid.major  = ggplot2::element_blank(),
+      panel.grid.minor  = ggplot2::element_blank(),
       legend.background = ggplot2::element_blank(),
-      legend.key       = ggplot2::element_blank(),
-      legend.text      = ggplot2::element_text(size = 7, color = "black"),
-      legend.title     = ggplot2::element_text(size = 7, face = "bold", color = "black"),
-      legend.key.size  = ggplot2::unit(0.4, "cm"),
-      strip.background = ggplot2::element_blank(),
-      strip.text       = ggplot2::element_text(size = 7.5, face = "bold", color = "black")
+      legend.key        = ggplot2::element_blank(),
+      legend.text       = ggplot2::element_text(size = 7, color = "black"),
+      legend.title      = ggplot2::element_text(size = 7.5, face = "bold", color = "black"),
+      legend.key.size   = ggplot2::unit(0.4, "cm"),
+      strip.background  = ggplot2::element_blank(),
+      strip.text        = ggplot2::element_text(size = 7.5, face = "bold", color = "black")
     )
 }
 
