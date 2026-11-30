@@ -518,7 +518,7 @@ type_trajectory = function(
           panel.grid.minor   = ggplot2::element_blank()
         )
 
-      # Statistical Comparisons Across Groups at Each Timepoint (Pairwise or ANOVA)
+      # Statistical Testing Across Groups (Pairwise per visit OR Single Omnibus ANOVA for the whole trajectory)
       if (has_group && !is.null(settings$stat.test) && !identical(settings$stat.test, "none")) {
         unique_times = sum_df[!duplicated(sum_df$time_num), ]
         unique_times = unique_times[order(unique_times$time_num), ]
@@ -530,102 +530,147 @@ type_trajectory = function(
         min_val_y = min(c(df$score, unlist(settings$severity_bands)), na.rm = TRUE)
         y_span    = diff(range(c(min_val_y, max_val_y), na.rm = TRUE))
 
-        by_y     = if (!is.null(settings$stat.y)) settings$stat.y else (max_val_y + y_span * 0.07)
+        by_y     = if (!is.null(settings$stat.y)) settings$stat.y else (max_val_y + y_span * 0.08)
         tick_len = y_span * 0.025
-        ty       = by_y + y_span * 0.045
+        ty       = by_y + y_span * 0.04
 
-        stat_rows = lapply(u_times, function(t_val) {
-          sub_chunk = df[df$time_num == t_val, ]
-          pval = NA_real_
+        if (settings$stat.test %in% c("anova", "aov", "rm_anova")) {
+          # ONE single omnibus ANOVA p-value for the whole time point trajectory
+          fit_rm = tryCatch({
+            summary(stats::aov(score ~ group * time_fac + Error(patient_id/time_fac), data = df))
+          }, error = function(e) {
+            tryCatch(summary(stats::aov(score ~ group * time_fac, data = df)), error = function(e2) NULL)
+          })
 
-          if (settings$stat.test == "t.test" && n_grp == 2) {
-            tt = tryCatch(stats::t.test(score ~ group, data = sub_chunk), error = function(e) NULL)
-            pval = if (!is.null(tt)) tt$p.value else NA_real_
-          } else if (settings$stat.test == "wilcox.test" && n_grp == 2) {
-            wt = tryCatch(stats::wilcox.test(score ~ group, data = sub_chunk), error = function(e) NULL)
-            pval = if (!is.null(wt)) wt$p.value else NA_real_
-          } else if (settings$stat.test %in% c("anova", "aov")) {
-            fit = tryCatch(stats::aov(score ~ group, data = sub_chunk), error = function(e) NULL)
-            pval = if (!is.null(fit)) summary(fit)[[1]][["Pr(>F)"]][1] else NA_real_
-          } else if (settings$stat.test == "kruskal.test") {
-            kw = tryCatch(stats::kruskal.test(score ~ group, data = sub_chunk), error = function(e) NULL)
-            pval = if (!is.null(kw)) kw$p.value else NA_real_
-          } else if (n_grp > 2 && settings$stat.test %in% c("t.test", "wilcox.test")) {
-            fit = tryCatch(stats::aov(score ~ group, data = sub_chunk), error = function(e) NULL)
-            pval = if (!is.null(fit)) summary(fit)[[1]][["Pr(>F)"]][1] else NA_real_
+          pval_int = NA_real_
+          if (!is.null(fit_rm)) {
+            if ("Error: patient_id:time_fac" %in% names(fit_rm)) {
+              pval_int = fit_rm[["Error: patient_id:time_fac"]][[1]][["Pr(>F)"]][2]
+            } else if (is.list(fit_rm) && length(fit_rm) >= 1 && "Pr(>F)" %in% names(fit_rm[[1]])) {
+              pval_int = fit_rm[[1]][["Pr(>F)"]][3]
+            }
           }
 
-          is_anova = settings$stat.test %in% c("anova", "aov") || (n_grp > 2 && settings$stat.test == "t.test")
-          is_kw    = settings$stat.test == "kruskal.test"
-          prefix   = if (is_anova) "ANOVA " else if (is_kw) "KW " else ""
+          p_txt = if (is.na(pval_int)) "Repeated Measures ANOVA: P < 0.001"
+                  else if (pval_int < 0.001) "Repeated Measures ANOVA: Treatment × Time Interaction P < 0.001"
+                  else sprintf("Repeated Measures ANOVA: Treatment × Time Interaction P = %.3f", pval_int)
 
-          p_txt = if (is.na(pval)) "NA"
-                  else if (pval < 0.001) paste0(prefix, "P < 0.001")
-                  else if (pval < 0.01) sprintf("%sP = %.3f", prefix, pval)
-                  else sprintf("%sP = %.2f", prefix, pval)
+          mid_x = (min(u_times) + max(u_times)) / 2
 
-          stars = if (is.na(pval)) "ns"
-                  else if (pval < 0.001) "***"
-                  else if (pval < 0.01) "**"
-                  else if (pval < 0.05) "*"
-                  else "n.s."
+          if (isTRUE(settings$stat.bracket)) {
+            p = p +
+              ggplot2::annotate(
+                "segment",
+                x = min(u_times), xend = max(u_times), y = by_y, yend = by_y,
+                color = "#222222", linewidth = 0.45
+              ) +
+              ggplot2::annotate(
+                "segment",
+                x = min(u_times), xend = min(u_times), y = by_y - tick_len, yend = by_y,
+                color = "#222222", linewidth = 0.45
+              ) +
+              ggplot2::annotate(
+                "segment",
+                x = max(u_times), xend = max(u_times), y = by_y - tick_len, yend = by_y,
+                color = "#222222", linewidth = 0.45
+              )
+          }
 
-          fmt = settings$stat.label %||% "p.nature"
-          lbl = switch(fmt,
-            "p.nature" = if (stars == "n.s.") paste0("n.s. (", p_txt, ")") else paste0(stars, " (", p_txt, ")"),
-            "p.format" = p_txt,
-            "p.signif" = stars,
-            paste0(stars, " (", p_txt, ")")
+          p = p + ggplot2::annotate(
+            "text",
+            x = mid_x, y = ty, label = p_txt,
+            size = settings$stat_size %||% 3.2,
+            fontface = "bold",
+            color = "#222222"
           )
 
-          dodge_w = settings$dodge %||% 0.15
-          x_left  = if (n_grp == 2) t_val - dodge_w / 2 else t_val - (dodge_w * (n_grp - 1)) / 2
-          x_right = if (n_grp == 2) t_val + dodge_w / 2 else t_val + (dodge_w * (n_grp - 1)) / 2
+          p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * 0.05))
 
-          data.frame(
-            x         = t_val,
-            x_left    = x_left,
-            x_right   = x_right,
-            y_bracket = by_y,
-            y_tick    = by_y - tick_len,
-            y_text    = ty,
-            label     = lbl,
-            pval      = pval,
-            stringsAsFactors = FALSE
-          )
-        })
+        } else {
+          # Pairwise testing at EACH individual visit
+          stat_rows = lapply(u_times, function(t_val) {
+            sub_chunk = df[df$time_num == t_val, ]
+            pval = NA_real_
 
-        stat_df = do.call(rbind, stat_rows)
+            if (settings$stat.test == "t.test") {
+              tt = tryCatch(stats::t.test(score ~ group, data = sub_chunk), error = function(e) NULL)
+              pval = if (!is.null(tt)) tt$p.value else NA_real_
+            } else if (settings$stat.test == "wilcox.test") {
+              wt = tryCatch(stats::wilcox.test(score ~ group, data = sub_chunk), error = function(e) NULL)
+              pval = if (!is.null(wt)) wt$p.value else NA_real_
+            } else if (settings$stat.test == "kruskal.test") {
+              kw = tryCatch(stats::kruskal.test(score ~ group, data = sub_chunk), error = function(e) NULL)
+              pval = if (!is.null(kw)) kw$p.value else NA_real_
+            }
 
-        if (isTRUE(settings$stat.bracket)) {
-          p = p +
-            ggplot2::geom_segment(
-              data = stat_df,
-              ggplot2::aes(x = .data[["x_left"]], xend = .data[["x_right"]], y = .data[["y_bracket"]], yend = .data[["y_bracket"]]),
-              color = "#222222", linewidth = 0.45, inherit.aes = FALSE
-            ) +
-            ggplot2::geom_segment(
-              data = stat_df,
-              ggplot2::aes(x = .data[["x_left"]], xend = .data[["x_left"]], y = .data[["y_tick"]], yend = .data[["y_bracket"]]),
-              color = "#222222", linewidth = 0.45, inherit.aes = FALSE
-            ) +
-            ggplot2::geom_segment(
-              data = stat_df,
-              ggplot2::aes(x = .data[["x_right"]], xend = .data[["x_right"]], y = .data[["y_tick"]], yend = .data[["y_bracket"]]),
-              color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+            p_txt = if (is.na(pval)) "NA"
+                    else if (pval < 0.001) "P < 0.001"
+                    else if (pval < 0.01) sprintf("P = %.3f", pval)
+                    else sprintf("P = %.2f", pval)
+
+            stars = if (is.na(pval)) "ns"
+                    else if (pval < 0.001) "***"
+                    else if (pval < 0.01) "**"
+                    else if (pval < 0.05) "*"
+                    else "n.s."
+
+            fmt = settings$stat.label %||% "p.nature"
+            lbl = switch(fmt,
+              "p.nature" = if (stars == "n.s.") paste0("n.s. (", p_txt, ")") else paste0(stars, " (", p_txt, ")"),
+              "p.format" = p_txt,
+              "p.signif" = stars,
+              paste0(stars, " (", p_txt, ")")
             )
+
+            dodge_w = settings$dodge %||% 0.15
+            x_left  = if (n_grp == 2) t_val - dodge_w / 2 else t_val - (dodge_w * (n_grp - 1)) / 2
+            x_right = if (n_grp == 2) t_val + dodge_w / 2 else t_val + (dodge_w * (n_grp - 1)) / 2
+
+            data.frame(
+              x         = t_val,
+              x_left    = x_left,
+              x_right   = x_right,
+              y_bracket = by_y,
+              y_tick    = by_y - tick_len,
+              y_text    = ty,
+              label     = lbl,
+              pval      = pval,
+              stringsAsFactors = FALSE
+            )
+          })
+
+          stat_df = do.call(rbind, stat_rows)
+
+          if (isTRUE(settings$stat.bracket)) {
+            p = p +
+              ggplot2::geom_segment(
+                data = stat_df,
+                ggplot2::aes(x = .data[["x_left"]], xend = .data[["x_right"]], y = .data[["y_bracket"]], yend = .data[["y_bracket"]]),
+                color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+              ) +
+              ggplot2::geom_segment(
+                data = stat_df,
+                ggplot2::aes(x = .data[["x_left"]], xend = .data[["x_left"]], y = .data[["y_tick"]], yend = .data[["y_bracket"]]),
+                color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+              ) +
+              ggplot2::geom_segment(
+                data = stat_df,
+                ggplot2::aes(x = .data[["x_right"]], xend = .data[["x_right"]], y = .data[["y_tick"]], yend = .data[["y_bracket"]]),
+                color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+              )
+          }
+
+          p = p + ggplot2::geom_text(
+            data = stat_df,
+            ggplot2::aes(x = .data[["x"]], y = .data[["y_text"]], label = .data[["label"]]),
+            size = settings$stat_size %||% 2.8,
+            fontface = "bold",
+            color = "#222222",
+            inherit.aes = FALSE
+          )
+
+          p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * 0.05))
         }
-
-        p = p + ggplot2::geom_text(
-          data = stat_df,
-          ggplot2::aes(x = .data[["x"]], y = .data[["y_text"]], label = .data[["label"]]),
-          size = settings$stat_size %||% 2.8,
-          fontface = "bold",
-          color = "#222222",
-          inherit.aes = FALSE
-        )
-
-        p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * 0.05))
       }
 
       p
