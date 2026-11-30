@@ -108,6 +108,10 @@ The main plotting function and layer helpers.
   : Minimal Clinically Important Difference (MCID) Dumbbell Plot Type
 - [`type_trajectory()`](https://vanhungtran.github.io/cliomicplot/reference/type_trajectory.md)
   : Longitudinal Clinical Trajectory Plot Type
+- [`type_cor_trajectory()`](https://vanhungtran.github.io/cliomicplot/reference/type_cor_trajectory.md)
+  : Longitudinal Correlation Trajectory Plot Type
+- [`cli_cor_diff_test()`](https://vanhungtran.github.io/cliomicplot/reference/cli_cor_diff_test.md)
+  : Statistical Test for Difference Between Longitudinal Correlations
 
 ## Omics & Genomics plot types
 
@@ -302,6 +306,8 @@ Curated clinical cohorts and multi-omics reference datasets.
   : Connected Scatterplot Type
 - [`type_correlation()`](https://vanhungtran.github.io/cliomicplot/reference/type_correlation.md)
   : Correlation Matrix Plot Type
+- [`type_cor_trajectory()`](https://vanhungtran.github.io/cliomicplot/reference/type_cor_trajectory.md)
+  : Longitudinal Correlation Trajectory Plot Type
 - [`type_cross_network_graph()`](https://vanhungtran.github.io/cliomicplot/reference/type_cross_network_graph.md)
   : Multi-Group Cross-Network Architecture Graph
 - [`type_deg_compare()`](https://vanhungtran.github.io/cliomicplot/reference/type_deg_compare.md)

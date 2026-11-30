@@ -11,6 +11,10 @@
   - Confidence interval error bars & ribbons: `errorbar = "ci"` computes Student's $t$ confidence interval crossbars on group means; `show_ci = TRUE` renders semi-transparent 95% CI ribbons along each trajectory line.
   - Native dispatch: `cliplot(..., stat.test = "t.test")` routes directly to `type_trajectory()` without requiring external plotting boilerplate.
 
+* **Dynamic Correlation Trajectories Over Time (`type_cor_trajectory()`, `cli_cor_diff_test()`)**:
+  - `type_cor_trajectory`: Tracks how bivariate correlation (Pearson $r$ or Spearman $\rho$) changes across longitudinal visits, clinical milestones, or experimental time courses with exact Fisher $z$-transformed confidence interval crossbars (`ci_type = "errorbar"`), shaded ribbons (`ci_type = "ribbon"`), or both. Supports multi-arm comparisons with dodged aesthetics, $r=0$ benchmark reference lines, and automated $P$-value / $r$ value annotations.
+  - `cli_cor_diff_test`: Formally tests whether bivariate correlation significantly changes or decouples between two time points or between treatment arms using Fisher's $z$ test statistic, returning exact two-sided $P$-values and 95% confidence intervals on $\Delta r$.
+
 # cliomicplot 0.1.7
 
 ## Leakage-Controlled Machine Learning & Multi-Omics Drug Target Prioritization

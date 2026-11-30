@@ -165,6 +165,15 @@ type_correlation = function(
       b_height = if (inherits(legend_barheight, "unit")) legend_barheight else ggplot2::unit(legend_barheight, "pt")
       b_width_bar = if (inherits(legend_barwidth, "unit")) legend_barwidth else ggplot2::unit(legend_barwidth, "pt")
 
+      # Format label if adding coefficients
+      if (add_coef) {
+        df$Label = ifelse(
+          !is.na(df$Stars) & df$Stars != "",
+          sprintf("%.2f\n%s", df$Correlation, df$Stars),
+          sprintf("%.2f", df$Correlation)
+        )
+      }
+
       p = ggplot2::ggplot(df, ggplot2::aes(
         x = .data[["Var1"]], y = .data[["Var2"]], fill = .data[["Correlation"]]
       )) +
@@ -192,13 +201,8 @@ type_correlation = function(
 
       # Add correlation coefficients
       if (add_coef) {
-        # Format label: round coefficient with significance stars on new line
-        df$Label = ifelse(
-          df$Stars != "",
-          sprintf("%.2f\n%s", df$Correlation, df$Stars),
-          sprintf("%.2f", df$Correlation)
-        )
         p = p + ggplot2::geom_text(
+          data = df,
           ggplot2::aes(
             label = .data[["Label"]],
             color = .data[["TextColor"]]

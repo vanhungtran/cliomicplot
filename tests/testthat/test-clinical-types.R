@@ -379,3 +379,34 @@ test_that("cli_journal_size supports 9 journal publisher presets", {
   expect_equal(cli_journal_size("plos one", "single")$journal, "plos")
 })
 
+# ---- Correlation Trajectory Over Time ----
+
+test_that("type_cor_trajectory works with raw longitudinal data and precomputed tables", {
+  set.seed(42)
+  n_pts <- 20
+  visits <- c("Baseline", "Week 4", "Week 8")
+  df_list <- lapply(visits, function(v) {
+    data.frame(
+      Subject = paste0("S", 1:n_pts),
+      Visit   = factor(v, levels = visits),
+      Biomark = rnorm(n_pts, 5, 1),
+      Score   = rnorm(n_pts, 50, 10)
+    )
+  })
+  df_raw <- do.call(rbind, df_list)
+
+  # Formula dispatch
+  p1 <- cliplot(Score ~ Biomark | Visit, data = df_raw, type = "cor_trajectory")
+  expect_s3_class(p1, "ggplot")
+
+  p2 <- cliplot(Score ~ Biomark | Visit, data = df_raw,
+                type = type_cor_trajectory(method = "spearman", ci_type = "both"))
+  expect_s3_class(p2, "ggplot")
+
+  # Correlation difference test
+  diff_res <- cli_cor_diff_test(r1 = 0.80, r2 = 0.10, n1 = 40, n2 = 40)
+  expect_s3_class(diff_res, "cli_cor_test")
+  expect_true(diff_res$p_value < 0.001)
+  expect_equal(diff_res$delta_r, -0.70)
+})
+
