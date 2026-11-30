@@ -48,6 +48,7 @@
 #' @param stat.y Y position for statistical comparison brackets/labels. If \code{NULL},
 #'   it is calculated automatically above the highest score.
 #' @param stat.bracket Display comparison brackets connecting comparison arms (default \code{TRUE}).
+#' @param stat.ci Display the 95\% confidence interval of the treatment difference in statistical annotations (default FALSE).
 #' @param stat_size Text size for p-value annotations (default 2.8).
 #' @param xlab Axis label for time/visit (default "Study Visit / Time").
 #' @param ylab Axis label for clinical score (default "Clinical Severity Score").
@@ -94,6 +95,7 @@ type_trajectory = function(
     stat.label       = c("p.nature", "p.format", "p.signif"),
     stat.y           = NULL,
     stat.bracket     = TRUE,
+    stat.ci          = FALSE,
     stat_size        = 2.8,
     xlab             = "Study Visit / Time",
     ylab             = "Clinical Severity Score"
@@ -250,6 +252,7 @@ type_trajectory = function(
       settings$stat.label     = active_stat_label
       settings$stat.y         = active_stat_y
       settings$stat.bracket   = stat.bracket
+      settings$stat.ci        = isTRUE(stat.ci) || isTRUE(settings$stat.ci) || identical(settings$stat.label, "p.ci")
       settings$stat_size      = stat_size
     },
     draw = function(data, mapping, settings, ...) {
@@ -555,6 +558,13 @@ type_trajectory = function(
                   else if (pval_int < 0.001) "Repeated Measures ANOVA: Treatment × Time Interaction P < 0.001"
                   else sprintf("Repeated Measures ANOVA: Treatment × Time Interaction P = %.3f", pval_int)
 
+          if (isTRUE(settings$stat.ci)) {
+            tt_all = tryCatch(stats::t.test(score ~ group, data = df), error = function(e) NULL)
+            if (!is.null(tt_all$conf.int)) {
+              p_txt = paste0(p_txt, sprintf("\nOverall 95%% CI [%.1f, %.1f]", tt_all$conf.int[1], tt_all$conf.int[2]))
+            }
+          }
+
           mid_x = (min(u_times) + max(u_times)) / 2
 
           if (isTRUE(settings$stat.bracket)) {
@@ -578,26 +588,34 @@ type_trajectory = function(
 
           p = p + ggplot2::annotate(
             "text",
-            x = mid_x, y = ty, label = p_txt,
+            x = mid_x, y = if (isTRUE(settings$stat.ci)) ty + y_span * 0.02 else ty,
+            label = p_txt,
             size = settings$stat_size %||% 3.2,
             fontface = "bold",
             color = "#222222"
           )
 
-          p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * 0.05))
+          p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * (if (isTRUE(settings$stat.ci)) 0.10 else 0.05)))
 
         } else {
           # Pairwise testing at EACH individual visit
           stat_rows = lapply(u_times, function(t_val) {
             sub_chunk = df[df$time_num == t_val, ]
             pval = NA_real_
+            ci_txt = ""
 
             if (settings$stat.test == "t.test") {
               tt = tryCatch(stats::t.test(score ~ group, data = sub_chunk), error = function(e) NULL)
               pval = if (!is.null(tt)) tt$p.value else NA_real_
+              if (!is.null(tt$conf.int)) {
+                ci_txt = sprintf("95%% CI [%.1f, %.1f]", tt$conf.int[1], tt$conf.int[2])
+              }
             } else if (settings$stat.test == "wilcox.test") {
-              wt = tryCatch(stats::wilcox.test(score ~ group, data = sub_chunk), error = function(e) NULL)
+              wt = tryCatch(stats::wilcox.test(score ~ group, data = sub_chunk, conf.int = isTRUE(settings$stat.ci)), error = function(e) NULL)
               pval = if (!is.null(wt)) wt$p.value else NA_real_
+              if (!is.null(wt$conf.int)) {
+                ci_txt = sprintf("95%% CI [%.1f, %.1f]", wt$conf.int[1], wt$conf.int[2])
+              }
             } else if (settings$stat.test == "kruskal.test") {
               kw = tryCatch(stats::kruskal.test(score ~ group, data = sub_chunk), error = function(e) NULL)
               pval = if (!is.null(kw)) kw$p.value else NA_real_
@@ -622,6 +640,10 @@ type_trajectory = function(
               paste0(stars, " (", p_txt, ")")
             )
 
+            if (isTRUE(settings$stat.ci) && nzchar(ci_txt)) {
+              lbl = paste0(lbl, "\n", ci_txt)
+            }
+
             dodge_w = settings$dodge %||% 0.15
             x_left  = if (n_grp == 2) t_val - dodge_w / 2 else t_val - (dodge_w * (n_grp - 1)) / 2
             x_right = if (n_grp == 2) t_val + dodge_w / 2 else t_val + (dodge_w * (n_grp - 1)) / 2
@@ -632,7 +654,7 @@ type_trajectory = function(
               x_right   = x_right,
               y_bracket = by_y,
               y_tick    = by_y - tick_len,
-              y_text    = ty,
+              y_text    = if (isTRUE(settings$stat.ci)) ty + y_span * 0.02 else ty,
               label     = lbl,
               pval      = pval,
               stringsAsFactors = FALSE
@@ -663,13 +685,14 @@ type_trajectory = function(
           p = p + ggplot2::geom_text(
             data = stat_df,
             ggplot2::aes(x = .data[["x"]], y = .data[["y_text"]], label = .data[["label"]]),
-            size = settings$stat_size %||% 2.8,
+            size = if (isTRUE(settings$stat.ci)) ((settings$stat_size %||% 2.8) * 0.9) else (settings$stat_size %||% 2.8),
             fontface = "bold",
             color = "#222222",
+            lineheight = 0.9,
             inherit.aes = FALSE
           )
 
-          p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * 0.05))
+          p = p + ggplot2::coord_cartesian(ylim = c(min_val_y, ty + y_span * (if (isTRUE(settings$stat.ci)) 0.10 else 0.05)))
         }
       }
 

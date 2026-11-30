@@ -32,6 +32,7 @@ type_trajectory(
   stat.label = c("p.nature", "p.format", "p.signif"),
   stat.y = NULL,
   stat.bracket = TRUE,
+  stat.ci = FALSE,
   stat_size = 2.8,
   xlab = "Study Visit / Time",
   ylab = "Clinical Severity Score"
@@ -100,6 +101,8 @@ or \code{"p.signif"} (\code{"***"}, \code{"**"}, \code{"*"}, \code{"ns"}).}
 it is calculated automatically above the highest score.}
 
 \item{stat.bracket}{Display comparison brackets connecting comparison arms (default \code{TRUE}).}
+
+\item{stat.ci}{Display the 95\% confidence interval of the treatment difference in statistical annotations (default FALSE).}
 
 \item{stat_size}{Text size for p-value annotations (default 2.8).}
 
