@@ -241,7 +241,9 @@ cliplot.default = function(
 
     # ---- Apply statistical tests ----
     if (!is.null(settings$stat.test) && !is.null(settings$by)) {
-      p = add_stat_annotations(p, settings, plot_data)
+      if (!identical(settings$type_name, "trajectory")) {
+        p = add_stat_annotations(p, settings, plot_data)
+      }
     }
 
     # ---- Apply faceting ----

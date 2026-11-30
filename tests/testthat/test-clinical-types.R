@@ -259,6 +259,23 @@ test_that("type_trajectory works with severity bands (Archetype 4)", {
   expect_s3_class(p3, "ggplot")
   b3 <- ggplot2::ggplot_build(p3)
   expect_true(length(b3$data) >= 3) # lines, errorbars, points
+
+  # Statistical testing per visit (pairwise t-test and ANOVA)
+  p4 <- cliplot(
+    Score ~ Visit | Arm,
+    data = traj_df,
+    type = type_trajectory(stat.test = "t.test", stat.label = "p.nature", errorbar = "se")
+  )
+  expect_s3_class(p4, "ggplot")
+  b4 <- ggplot2::ggplot_build(p4)
+  expect_true(length(b4$data) >= 5) # lines, errorbars, points, brackets, labels
+
+  p5 <- cliplot(
+    Score ~ Visit | Arm,
+    data = traj_df,
+    type = type_trajectory(stat.test = "anova", stat.label = "p.format", errorbar = "se")
+  )
+  expect_s3_class(p5, "ggplot")
 })
 
 # ---- Clinical Archetype 5: KM Cumulative Incidence & Milestones ----

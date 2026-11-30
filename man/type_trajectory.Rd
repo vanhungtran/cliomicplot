@@ -28,6 +28,11 @@ type_trajectory(
   point_fill = "white",
   dodge = 0.15,
   show_n = TRUE,
+  stat.test = c("none", "t.test", "wilcox.test", "anova", "kruskal.test"),
+  stat.label = c("p.nature", "p.format", "p.signif"),
+  stat.y = NULL,
+  stat.bracket = TRUE,
+  stat_size = 2.8,
   xlab = "Study Visit / Time",
   ylab = "Clinical Severity Score"
 )
@@ -82,6 +87,21 @@ Set to \code{NULL} for clean background without bands.}
 \item{dodge}{Horizontal dodging distance for stratified comparison arms (default 0.15).}
 
 \item{show_n}{Display visit sample sizes ($n = \dots$) above plot (default TRUE).}
+
+\item{stat.test}{Statistical test to compare groups at each visit:
+\code{"none"}, \code{"t.test"}, \code{"wilcox.test"}, \code{"anova"}, or \code{"kruskal.test"}.
+Default is \code{"none"}.}
+
+\item{stat.label}{Formatting style for p-values: \code{"p.nature"} (e.g. \code{"*** (P < 0.001)"}
+or \code{"n.s. (P = 0.214)"}), \code{"p.format"} (e.g. \code{"P < 0.001"} or \code{"ANOVA P = 0.002"}),
+or \code{"p.signif"} (\code{"***"}, \code{"**"}, \code{"*"}, \code{"ns"}).}
+
+\item{stat.y}{Y position for statistical comparison brackets/labels. If \code{NULL},
+it is calculated automatically above the highest score.}
+
+\item{stat.bracket}{Display comparison brackets connecting comparison arms (default \code{TRUE}).}
+
+\item{stat_size}{Text size for p-value annotations (default 2.8).}
 
 \item{xlab}{Axis label for time/visit (default "Study Visit / Time").}
 
