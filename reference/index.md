@@ -72,6 +72,10 @@ The main plotting function and layer helpers.
   : Get Exact Figure Dimensions for Specific Scientific Journals
 - [`cli_scifig_qa()`](https://vanhungtran.github.io/cliomicplot/reference/cli_scifig_qa.md)
   : SciFig Quality Assurance and Journal Compliance Audit
+- [`cli_calc_ora()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_ora.md)
+  : Over-Representation Analysis (ORA) Calculator
+- [`cli_calc_gsea_running()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_gsea_running.md)
+  : Compute GSEA Running Enrichment Score Walk
 
 ## Palettes
 
@@ -326,6 +330,8 @@ Curated clinical cohorts and multi-omics reference datasets.
   : Forest Plot Type
 - [`type_gsea()`](https://vanhungtran.github.io/cliomicplot/reference/type_gsea.md)
   : GSEA-Style Enrichment Dot Plot Type
+- [`type_gsea_running()`](https://vanhungtran.github.io/cliomicplot/reference/type_gsea_running.md)
+  : GSEA Running Enrichment Score Composite Plot Type
 - [`type_heatmap()`](https://vanhungtran.github.io/cliomicplot/reference/type_heatmap.md)
   : Heatmap Type
 - [`type_histogram()`](https://vanhungtran.github.io/cliomicplot/reference/type_histogram.md)

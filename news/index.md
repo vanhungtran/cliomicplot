@@ -1,5 +1,39 @@
 # Changelog
 
+## cliomicplot 0.1.8
+
+### Multi-Omics Bare Biomarker ORA & Longitudinal Trajectory Hypothesis Testing
+
+- **Direct Biomarker Over-Representation Analysis
+  ([`cli_calc_ora()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_ora.md))**:
+  Performs pathway enrichment directly from candidate biomarker gene or
+  protein character vectors (e.g. `c("CCL17", "IL4R", "S100A7")`)
+  without requiring raw count matrices or preliminary differential
+  expression runs. Interfaces seamlessly with
+  `clusterProfiler::enrichGO()` across Biological Process (`BP`),
+  Cellular Component (`CC`), and Molecular Function (`MF`) ontologies,
+  mapping directly against `org.Hs.eg.db`.
+
+- **Longitudinal Trajectory Hypothesis Testing & Confidence Intervals
+  ([`type_trajectory()`](https://vanhungtran.github.io/cliomicplot/reference/type_trajectory.md))**:
+
+  - `stat.test`: Supports pairwise tests (`"t.test"`, `"wilcox.test"`)
+    with comparison brackets at each time point, or single omnibus
+    repeated-measures ANOVA (`"anova"`, `"rm_anova"`, or
+    `"kruskal.test"`) testing Treatment $`\times`$ Time interaction
+    across the entire trial.
+  - `stat.ci`: Overlays the 95% Confidence Interval of the treatment
+    difference (`95% CI [lower, upper]`) directly in statistical
+    annotation labels.
+  - Confidence interval error bars & ribbons: `errorbar = "ci"` computes
+    Student’s $`t`$ confidence interval crossbars on group means;
+    `show_ci = TRUE` renders semi-transparent 95% CI ribbons along each
+    trajectory line.
+  - Native dispatch: `cliplot(..., stat.test = "t.test")` routes
+    directly to
+    [`type_trajectory()`](https://vanhungtran.github.io/cliomicplot/reference/type_trajectory.md)
+    without requiring external plotting boilerplate.
+
 ## cliomicplot 0.1.7
 
 ### Leakage-Controlled Machine Learning & Multi-Omics Drug Target Prioritization

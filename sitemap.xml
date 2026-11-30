@@ -30,6 +30,8 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/calc_natural_connectivity.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/calc_zipi.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_env_links.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_gsea_running.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_ora.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_demo_vitality_multiomics.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_env_network_data.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_journal_size.html</loc></url>
@@ -133,6 +135,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_errorbar.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_forest.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_gsea.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_gsea_running.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_heatmap.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_histogram.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_identifiability.html</loc></url>

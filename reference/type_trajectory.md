@@ -34,6 +34,12 @@ type_trajectory(
   point_fill = "white",
   dodge = 0.15,
   show_n = TRUE,
+  stat.test = c("none", "t.test", "wilcox.test", "anova", "kruskal.test"),
+  stat.label = c("p.nature", "p.format", "p.signif"),
+  stat.y = NULL,
+  stat.bracket = TRUE,
+  stat.ci = FALSE,
+  stat_size = 2.8,
   xlab = "Study Visit / Time",
   ylab = "Clinical Severity Score"
 )
@@ -141,6 +147,38 @@ type_trajectory(
 - show_n:
 
   Display visit sample sizes (\$n = ...\$) above plot (default TRUE).
+
+- stat.test:
+
+  Statistical test to compare groups at each visit: `"none"`,
+  `"t.test"`, `"wilcox.test"`, `"anova"`, or `"kruskal.test"`. Default
+  is `"none"`.
+
+- stat.label:
+
+  Formatting style for p-values: `"p.nature"` (e.g. `"*** (P < 0.001)"`
+  or `"n.s. (P = 0.214)"`), `"p.format"` (e.g. `"P < 0.001"` or
+  `"ANOVA P = 0.002"`), or `"p.signif"` (`"***"`, `"**"`, `"*"`,
+  `"ns"`).
+
+- stat.y:
+
+  Y position for statistical comparison brackets/labels. If `NULL`, it
+  is calculated automatically above the highest score.
+
+- stat.bracket:
+
+  Display comparison brackets connecting comparison arms (default
+  `TRUE`).
+
+- stat.ci:
+
+  Display the 95% confidence interval of the treatment difference in
+  statistical annotations (default FALSE).
+
+- stat_size:
+
+  Text size for p-value annotations (default 2.8).
 
 - xlab:
 

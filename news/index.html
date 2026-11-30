@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cliomicplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,22 @@
       <small>Source: <a href="https://github.com/vanhungtran/cliomicplot/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.8" id="cliomicplot-018">cliomicplot 0.1.8<a class="anchor" aria-label="anchor" href="#cliomicplot-018"></a></h2>
+<div class="section level3">
+<h3 id="multi-omics-bare-biomarker-ora--longitudinal-trajectory-hypothesis-testing-0-1-8">Multi-Omics Bare Biomarker ORA &amp; Longitudinal Trajectory Hypothesis Testing<a class="anchor" aria-label="anchor" href="#multi-omics-bare-biomarker-ora--longitudinal-trajectory-hypothesis-testing-0-1-8"></a></h3>
+<ul><li><p><strong>Direct Biomarker Over-Representation Analysis (<code><a href="../reference/cli_calc_ora.html">cli_calc_ora()</a></code>)</strong>: Performs pathway enrichment directly from candidate biomarker gene or protein character vectors (e.g. <code>c("CCL17", "IL4R", "S100A7")</code>) without requiring raw count matrices or preliminary differential expression runs. Interfaces seamlessly with <code>clusterProfiler::enrichGO()</code> across Biological Process (<code>BP</code>), Cellular Component (<code>CC</code>), and Molecular Function (<code>MF</code>) ontologies, mapping directly against <code>org.Hs.eg.db</code>.</p></li>
+<li>
+<p><strong>Longitudinal Trajectory Hypothesis Testing &amp; Confidence Intervals (<code><a href="../reference/type_trajectory.html">type_trajectory()</a></code>)</strong>:</p>
+<ul><li>
+<code>stat.test</code>: Supports pairwise tests (<code>"t.test"</code>, <code>"wilcox.test"</code>) with comparison brackets at each time point, or single omnibus repeated-measures ANOVA (<code>"anova"</code>, <code>"rm_anova"</code>, or <code>"kruskal.test"</code>) testing Treatment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> Time interaction across the entire trial.</li>
+<li>
+<code>stat.ci</code>: Overlays the 95% Confidence Interval of the treatment difference (<code>95% CI [lower, upper]</code>) directly in statistical annotation labels.</li>
+<li>Confidence interval error bars &amp; ribbons: <code>errorbar = "ci"</code> computes Student’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> confidence interval crossbars on group means; <code>show_ci = TRUE</code> renders semi-transparent 95% CI ribbons along each trajectory line.</li>
+<li>Native dispatch: <code>cliplot(..., stat.test = "t.test")</code> routes directly to <code><a href="../reference/type_trajectory.html">type_trajectory()</a></code> without requiring external plotting boilerplate.</li>
+</ul></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.7" id="cliomicplot-017">cliomicplot 0.1.7<a class="anchor" aria-label="anchor" href="#cliomicplot-017"></a></h2>
 <div class="section level3">
@@ -201,7 +217,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Lucas VHH Tran.</p>
+  <p>Developed by Van Hung Huynh-Tran.</p>
 </div>
 
 <div class="pkgdown-footer-right">

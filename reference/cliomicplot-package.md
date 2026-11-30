@@ -105,8 +105,8 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Lucas VHH Tran <lucas.tran@ck-care.ch>
+**Maintainer**: Van Hung Huynh-Tran <tranhungydhcm@gmail.com>
 
 Authors:
 
-- Lucas VHH Tran <lucas.tran@ck-care.ch>
+- Van Hung Huynh-Tran <tranhungydhcm@gmail.com>
