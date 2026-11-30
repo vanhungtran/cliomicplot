@@ -39,6 +39,8 @@ reference:
       - cli_save
       - cli_journal_size
       - cli_scifig_qa
+      - cli_calc_ora
+      - cli_calc_gsea_running
   - title: Palettes
     contents:
       - cli_palette_list

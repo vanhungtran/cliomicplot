@@ -67,11 +67,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Lucas VHH Tran \email{lucas.tran@ck-care.ch}
+\strong{Maintainer}: Van Hung Huynh-Tran \email{tranhungydhcm@gmail.com}
 
 Authors:
 \itemize{
-  \item Lucas VHH Tran \email{lucas.tran@ck-care.ch}
+  \item Van Hung Huynh-Tran \email{tranhungydhcm@gmail.com}
 }
 
 }

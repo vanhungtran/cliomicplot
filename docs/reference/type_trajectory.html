@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cliomicplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,6 +79,12 @@
 <span>  point_fill <span class="op">=</span> <span class="st">"white"</span>,</span>
 <span>  dodge <span class="op">=</span> <span class="fl">0.15</span>,</span>
 <span>  show_n <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  stat.test <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"t.test"</span>, <span class="st">"wilcox.test"</span>, <span class="st">"anova"</span>, <span class="st">"kruskal.test"</span><span class="op">)</span>,</span>
+<span>  stat.label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"p.nature"</span>, <span class="st">"p.format"</span>, <span class="st">"p.signif"</span><span class="op">)</span>,</span>
+<span>  stat.y <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  stat.bracket <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  stat.ci <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  stat_size <span class="op">=</span> <span class="fl">2.8</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">"Study Visit / Time"</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="st">"Clinical Severity Score"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -184,6 +190,35 @@ Set to <code>NULL</code> for clean background without bands.</p></dd>
 <dd><p>Display visit sample sizes ($n = ...$) above plot (default TRUE).</p></dd>
 
 
+<dt id="arg-stat-test">stat.test<a class="anchor" aria-label="anchor" href="#arg-stat-test"></a></dt>
+<dd><p>Statistical test to compare groups at each visit:
+<code>"none"</code>, <code>"t.test"</code>, <code>"wilcox.test"</code>, <code>"anova"</code>, or <code>"kruskal.test"</code>.
+Default is <code>"none"</code>.</p></dd>
+
+
+<dt id="arg-stat-label">stat.label<a class="anchor" aria-label="anchor" href="#arg-stat-label"></a></dt>
+<dd><p>Formatting style for p-values: <code>"p.nature"</code> (e.g. <code>"*** (P &lt; 0.001)"</code>
+or <code>"n.s. (P = 0.214)"</code>), <code>"p.format"</code> (e.g. <code>"P &lt; 0.001"</code> or <code>"ANOVA P = 0.002"</code>),
+or <code>"p.signif"</code> (<code>"***"</code>, <code>"**"</code>, <code>"*"</code>, <code>"ns"</code>).</p></dd>
+
+
+<dt id="arg-stat-y">stat.y<a class="anchor" aria-label="anchor" href="#arg-stat-y"></a></dt>
+<dd><p>Y position for statistical comparison brackets/labels. If <code>NULL</code>,
+it is calculated automatically above the highest score.</p></dd>
+
+
+<dt id="arg-stat-bracket">stat.bracket<a class="anchor" aria-label="anchor" href="#arg-stat-bracket"></a></dt>
+<dd><p>Display comparison brackets connecting comparison arms (default <code>TRUE</code>).</p></dd>
+
+
+<dt id="arg-stat-ci">stat.ci<a class="anchor" aria-label="anchor" href="#arg-stat-ci"></a></dt>
+<dd><p>Display the 95% confidence interval of the treatment difference in statistical annotations (default FALSE).</p></dd>
+
+
+<dt id="arg-stat-size">stat_size<a class="anchor" aria-label="anchor" href="#arg-stat-size"></a></dt>
+<dd><p>Text size for p-value annotations (default 2.8).</p></dd>
+
+
 <dt id="arg-xlab">xlab<a class="anchor" aria-label="anchor" href="#arg-xlab"></a></dt>
 <dd><p>Axis label for time/visit (default "Study Visit / Time").</p></dd>
 
@@ -216,7 +251,7 @@ Set to <code>NULL</code> for clean background without bands.</p></dd>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Lucas VHH Tran.</p>
+  <p>Developed by Van Hung Huynh-Tran.</p>
 </div>
 
 <div class="pkgdown-footer-right">

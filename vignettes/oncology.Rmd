@@ -323,6 +323,69 @@ cliplot(Marker ~ Visit | Patient, data = traj_df,
 
 ---
 
+## Figure 5B: Multi-Arm Trial Trajectories with Statistical Testing & Confidence Intervals
+
+`type_trajectory()` supports multi-arm longitudinal cohorts with automated statistical testing and confidence intervals:
+- **Pairwise Between-Arm Comparisons (`stat.test = "t.test"`, `stat.ci = TRUE`)**: Evaluates differences at each visit and places comparison brackets with formatted $P$-values and 95% Confidence Intervals of the difference.
+- **Confidence Interval Options (`show_ci = TRUE`, `errorbar = "ci"`)**: Overlays 95% CI shaded ribbons and Student's $t$ CI crossbars.
+- **Repeated-Measures ANOVA (`stat.test = "anova"`)**: Renders a single omnibus bracket across the complete time course testing Treatment $\times$ Time interaction.
+
+```{r fig5b-trajectory-ci, fig.width=8.5, fig.height=5.6}
+set.seed(42)
+n_per_arm <- 20
+trial_visits <- c("Baseline", "Week 2", "Week 4", "Week 8", "Recovery")
+arms <- c("Placebo", "Biologic (300mg)")
+
+df_trial <- expand.grid(
+  Subject = paste0("S_", sprintf("%03d", 1:(n_per_arm * 2))),
+  Visit   = trial_visits
+)
+df_trial$Treatment <- factor(
+  ifelse(as.numeric(gsub("S_", "", df_trial$Subject)) <= n_per_arm, "Placebo", "Biologic (300mg)"),
+  levels = arms
+)
+df_trial$Visit <- factor(df_trial$Visit, levels = trial_visits)
+
+eff_map <- c("Baseline" = 0, "Week 2" = -8, "Week 4" = -18, "Week 8" = -28, "Recovery" = -32)
+df_trial$Score <- 55 + rnorm(nrow(df_trial), 0, 5.5)
+is_bio <- df_trial$Treatment == "Biologic (300mg)"
+for (v in trial_visits) {
+  mask <- is_bio & (df_trial$Visit == v)
+  df_trial$Score[mask] <- df_trial$Score[mask] + eff_map[v] + rnorm(sum(mask), 0, 3.5)
+}
+
+clitheme("nature")
+
+cliplot(
+  Score ~ Visit | Treatment,
+  data = df_trial,
+  type = type_trajectory(
+    show_ci        = TRUE,
+    show_errorbar  = TRUE,
+    errorbar       = "ci",
+    errorbar_width = 0.15,
+    errorbar_lwd   = 0.85,
+    point_shape    = 21,
+    point_size     = 3.4,
+    point_fill     = "white",
+    dodge          = 0.16,
+    severity_bands = NULL,
+    stat.test      = "t.test",
+    stat.label     = "p.nature",
+    stat.ci        = TRUE
+  ),
+  palette = "nature",
+  theme   = "nature",
+  title   = "**Figure 5B** — Multi-Arm Trajectory with 95% CIs and Pairwise Testing",
+  subtitle = "Biologic vs Placebo with 95% CI ribbons, CI error bars, and difference CIs",
+  xlab    = "Study Visit / Timeline",
+  ylab    = "Clinical Severity Score (Points)"
+) +
+  cli_markdown()
+```
+
+---
+
 ## Figure 6A: Time-Course Translational Proteomics
 
 Using real **xOmicsShiny StrokeBrain_TimeCourse** data to visualize protein expression trajectories across 5 recovery time points in ischemic stroke (StrkIp), sham surgery (ShamIp), and naive control (StrkC):
