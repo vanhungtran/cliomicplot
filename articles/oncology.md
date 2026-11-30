@@ -420,6 +420,103 @@ cliplot(
 
 ------------------------------------------------------------------------
 
+## Figure 5C: Longitudinal Correlation Trajectories & Dynamic Associations Over Time
+
+In longitudinal clinical and oncology trials, tracking the co-regulation
+between circulating biomarkers (e.g. ctDNA, LDH, or circulating
+cytokines) and radiological tumor burden or clinical endpoints across
+visits evaluates whether the biological relationship changes or
+decouples under therapy.
+
+`cliomicplot` provides
+[`type_cor_trajectory()`](https://vanhungtran.github.io/cliomicplot/reference/type_cor_trajectory.md)
+to compute and render correlation trajectories directly from
+longitudinal bivariate data: - **Fisher $`z`$-Transformed Confidence
+Intervals**: Calculates exact 95% CIs via Fisher’s $`z`$ transformation
+($`r \to z = \frac{1}{2}\ln\frac{1+r}{1-r}`$,
+$`\text{SE}_z = 1/\sqrt{n-3}`$ for Pearson, or Bonett & Wright 2000 for
+Spearman). - **Multi-Arm Comparison**: Tracks correlation trends across
+treatment arms (e.g. Biologic vs Placebo) with dodged crossbars and
+semi-transparent ribbons. - **Reference Zero Line**: Anchors neutral
+correlation ($`r = 0`$) with a dashed horizontal benchmark. -
+**Hypothesis Testing (`cli_cor_diff_test`)**: Formally evaluates whether
+correlation changes significantly between visits ($`P < 0.001`$).
+
+``` r
+
+set.seed(42)
+n_per_arm <- 35
+visits <- c("Baseline", "Week 2", "Week 4", "Week 8", "Recovery")
+
+df_cor_trial <- list()
+for (arm in c("Placebo", "Biologic (300mg)")) {
+  target_cors <- if (arm == "Placebo") {
+    c(Baseline = 0.78, "Week 2" = 0.76, "Week 4" = 0.74, "Week 8" = 0.72, Recovery = 0.70)
+  } else {
+    c(Baseline = 0.80, "Week 2" = 0.55, "Week 4" = 0.32, "Week 8" = 0.10, Recovery = -0.08)
+  }
+  for (v in visits) {
+    rho <- target_cors[v]
+    z1 <- rnorm(n_per_arm)
+    z2 <- rho * z1 + sqrt(1 - rho^2) * rnorm(n_per_arm)
+    df_cor_trial[[length(df_cor_trial) + 1]] <- data.frame(
+      Subject     = paste0(arm, "_", sprintf("%03d", 1:n_per_arm)),
+      Treatment   = arm,
+      Visit       = factor(v, levels = visits),
+      ctDNA       = round(5.0 + 1.2 * z1, 2),
+      TumorBurden = round(65 + 14 * z2, 1)
+    )
+  }
+}
+df_cor_trial <- do.call(rbind, df_cor_trial)
+
+clitheme("nature")
+
+cliplot(
+  TumorBurden ~ ctDNA | Visit,
+  data    = df_cor_trial,
+  type    = type_cor_trajectory(
+    method         = "pearson",
+    conf_level     = 0.95,
+    ci_type        = "both",
+    point_size     = 3.4,
+    dodge          = 0.18,
+    show_r         = TRUE,
+    show_p         = TRUE,
+    ref_line       = 0,
+    y_limits       = c(-0.45, 1.15)
+  ),
+  palette = "nature",
+  theme   = "nature",
+  title   = "**Figure 5C** — Longitudinal Correlation Trajectory: ctDNA vs Tumor Burden",
+  subtitle = "Fisher z-transformed 95% CIs demonstrating biomarker-endpoint decoupling under Biologic",
+  xlab    = "Study Milestone / Timeline",
+  ylab    = "Pearson Correlation (r)"
+) +
+  cli_markdown()
+```
+
+![](oncology_files/figure-html/fig5c-cor-trajectory-1.png)
+
+``` r
+
+# Formal test for correlation decoupling: Baseline vs Recovery in Biologic arm
+bio_bl <- df_cor_trial[df_cor_trial$Treatment == "Biologic (300mg)" & df_cor_trial$Visit == "Baseline", ]
+bio_rc <- df_cor_trial[df_cor_trial$Treatment == "Biologic (300mg)" & df_cor_trial$Visit == "Recovery", ]
+
+r_bl <- cor(bio_bl$ctDNA, bio_bl$TumorBurden)
+r_rc <- cor(bio_rc$ctDNA, bio_rc$TumorBurden)
+
+cli_cor_diff_test(r1 = r_bl, r2 = r_rc, n1 = nrow(bio_bl), n2 = nrow(bio_rc))
+#> --- Correlation Difference Test (Fisher z) ---
+#> Delta r (r2 - r1) : -0.8639
+#> Z statistic       : -4.6506
+#> P-value (2-sided) : 3.310e-06
+#> 95% CI of diff    : [-0.9292, -0.5867]
+```
+
+------------------------------------------------------------------------
+
 ## Figure 6A: Time-Course Translational Proteomics
 
 Using real **xOmicsShiny StrokeBrain_TimeCourse** data to visualize

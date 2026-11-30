@@ -493,13 +493,109 @@ Time interaction.</p>
 <hr>
 </div>
 <div class="section level2">
+<h2 id="figure-5c-longitudinal-correlation-trajectories-dynamic-associations-over-time">Figure 5C: Longitudinal Correlation Trajectories &amp; Dynamic
+Associations Over Time<a class="anchor" aria-label="anchor" href="#figure-5c-longitudinal-correlation-trajectories-dynamic-associations-over-time"></a>
+</h2>
+<p>In longitudinal clinical and oncology trials, tracking the
+co-regulation between circulating biomarkers (e.g. ctDNA, LDH, or
+circulating cytokines) and radiological tumor burden or clinical
+endpoints across visits evaluates whether the biological relationship
+changes or decouples under therapy.</p>
+<p><code>cliomicplot</code> provides <code><a href="../reference/type_cor_trajectory.html">type_cor_trajectory()</a></code>
+to compute and render correlation trajectories directly from
+longitudinal bivariate data: - <strong>Fisher
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-Transformed
+Confidence Intervals</strong>: Calculates exact 95% CIs via Fisher’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+transformation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>→</mo><mi>z</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mfrac><mrow><mn>1</mn><mo>+</mo><mi>r</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r \to z = \frac{1}{2}\ln\frac{1+r}{1-r}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext mathvariant="normal">SE</mtext><mi>z</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><msqrt><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">\text{SE}_z = 1/\sqrt{n-3}</annotation></semantics></math>
+for Pearson, or Bonett &amp; Wright 2000 for Spearman). -
+<strong>Multi-Arm Comparison</strong>: Tracks correlation trends across
+treatment arms (e.g. Biologic vs Placebo) with dodged crossbars and
+semi-transparent ribbons. - <strong>Reference Zero Line</strong>:
+Anchors neutral correlation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r = 0</annotation></semantics></math>)
+with a dashed horizontal benchmark. - <strong>Hypothesis Testing
+(<code>cli_cor_diff_test</code>)</strong>: Formally evaluates whether
+correlation changes significantly between visits
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">P &lt; 0.001</annotation></semantics></math>).</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="va">n_per_arm</span> <span class="op">&lt;-</span> <span class="fl">35</span></span>
+<span><span class="va">visits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Baseline"</span>, <span class="st">"Week 2"</span>, <span class="st">"Week 4"</span>, <span class="st">"Week 8"</span>, <span class="st">"Recovery"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">df_cor_trial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">arm</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">target_cors</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">arm</span> <span class="op">==</span> <span class="st">"Placebo"</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Baseline <span class="op">=</span> <span class="fl">0.78</span>, <span class="st">"Week 2"</span> <span class="op">=</span> <span class="fl">0.76</span>, <span class="st">"Week 4"</span> <span class="op">=</span> <span class="fl">0.74</span>, <span class="st">"Week 8"</span> <span class="op">=</span> <span class="fl">0.72</span>, Recovery <span class="op">=</span> <span class="fl">0.70</span><span class="op">)</span></span>
+<span>  <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Baseline <span class="op">=</span> <span class="fl">0.80</span>, <span class="st">"Week 2"</span> <span class="op">=</span> <span class="fl">0.55</span>, <span class="st">"Week 4"</span> <span class="op">=</span> <span class="fl">0.32</span>, <span class="st">"Week 8"</span> <span class="op">=</span> <span class="fl">0.10</span>, Recovery <span class="op">=</span> <span class="op">-</span><span class="fl">0.08</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">v</span> <span class="kw">in</span> <span class="va">visits</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">rho</span> <span class="op">&lt;-</span> <span class="va">target_cors</span><span class="op">[</span><span class="va">v</span><span class="op">]</span></span>
+<span>    <span class="va">z1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_per_arm</span><span class="op">)</span></span>
+<span>    <span class="va">z2</span> <span class="op">&lt;-</span> <span class="va">rho</span> <span class="op">*</span> <span class="va">z1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">rho</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_per_arm</span><span class="op">)</span></span>
+<span>    <span class="va">df_cor_trial</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">df_cor_trial</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>      Subject     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">arm</span>, <span class="st">"_"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="va">n_per_arm</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      Treatment   <span class="op">=</span> <span class="va">arm</span>,</span>
+<span>      Visit       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">v</span>, levels <span class="op">=</span> <span class="va">visits</span><span class="op">)</span>,</span>
+<span>      ctDNA       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">5.0</span> <span class="op">+</span> <span class="fl">1.2</span> <span class="op">*</span> <span class="va">z1</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>      TumorBurden <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">65</span> <span class="op">+</span> <span class="fl">14</span> <span class="op">*</span> <span class="va">z2</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">df_cor_trial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">df_cor_trial</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/clitheme.html">clitheme</a></span><span class="op">(</span><span class="st">"nature"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/cliplot.html">cliplot</a></span><span class="op">(</span></span>
+<span>  <span class="va">TumorBurden</span> <span class="op">~</span> <span class="va">ctDNA</span> <span class="op">|</span> <span class="va">Visit</span>,</span>
+<span>  data    <span class="op">=</span> <span class="va">df_cor_trial</span>,</span>
+<span>  type    <span class="op">=</span> <span class="fu"><a href="../reference/type_cor_trajectory.html">type_cor_trajectory</a></span><span class="op">(</span></span>
+<span>    method         <span class="op">=</span> <span class="st">"pearson"</span>,</span>
+<span>    conf_level     <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>    ci_type        <span class="op">=</span> <span class="st">"both"</span>,</span>
+<span>    point_size     <span class="op">=</span> <span class="fl">3.4</span>,</span>
+<span>    dodge          <span class="op">=</span> <span class="fl">0.18</span>,</span>
+<span>    show_r         <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    show_p         <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    ref_line       <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>    y_limits       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.45</span>, <span class="fl">1.15</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  palette <span class="op">=</span> <span class="st">"nature"</span>,</span>
+<span>  theme   <span class="op">=</span> <span class="st">"nature"</span>,</span>
+<span>  title   <span class="op">=</span> <span class="st">"**Figure 5C** — Longitudinal Correlation Trajectory: ctDNA vs Tumor Burden"</span>,</span>
+<span>  subtitle <span class="op">=</span> <span class="st">"Fisher z-transformed 95% CIs demonstrating biomarker-endpoint decoupling under Biologic"</span>,</span>
+<span>  xlab    <span class="op">=</span> <span class="st">"Study Milestone / Timeline"</span>,</span>
+<span>  ylab    <span class="op">=</span> <span class="st">"Pearson Correlation (r)"</span></span>
+<span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/cli_markdown.html">cli_markdown</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="oncology_files/figure-html/fig5c-cor-trajectory-1.png" class="r-plt" alt="" width="816" style="display: block; margin: auto;"></p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Formal test for correlation decoupling: Baseline vs Recovery in Biologic arm</span></span>
+<span><span class="va">bio_bl</span> <span class="op">&lt;-</span> <span class="va">df_cor_trial</span><span class="op">[</span><span class="va">df_cor_trial</span><span class="op">$</span><span class="va">Treatment</span> <span class="op">==</span> <span class="st">"Biologic (300mg)"</span> <span class="op">&amp;</span> <span class="va">df_cor_trial</span><span class="op">$</span><span class="va">Visit</span> <span class="op">==</span> <span class="st">"Baseline"</span>, <span class="op">]</span></span>
+<span><span class="va">bio_rc</span> <span class="op">&lt;-</span> <span class="va">df_cor_trial</span><span class="op">[</span><span class="va">df_cor_trial</span><span class="op">$</span><span class="va">Treatment</span> <span class="op">==</span> <span class="st">"Biologic (300mg)"</span> <span class="op">&amp;</span> <span class="va">df_cor_trial</span><span class="op">$</span><span class="va">Visit</span> <span class="op">==</span> <span class="st">"Recovery"</span>, <span class="op">]</span></span>
+<span></span>
+<span><span class="va">r_bl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">bio_bl</span><span class="op">$</span><span class="va">ctDNA</span>, <span class="va">bio_bl</span><span class="op">$</span><span class="va">TumorBurden</span><span class="op">)</span></span>
+<span><span class="va">r_rc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">bio_rc</span><span class="op">$</span><span class="va">ctDNA</span>, <span class="va">bio_rc</span><span class="op">$</span><span class="va">TumorBurden</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/cli_cor_diff_test.html">cli_cor_diff_test</a></span><span class="op">(</span>r1 <span class="op">=</span> <span class="va">r_bl</span>, r2 <span class="op">=</span> <span class="va">r_rc</span>, n1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bio_bl</span><span class="op">)</span>, n2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bio_rc</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; --- Correlation Difference Test (Fisher z) ---</span></span>
+<span><span class="co">#&gt; Delta r (r2 - r1) : -0.8639</span></span>
+<span><span class="co">#&gt; Z statistic       : -4.6506</span></span>
+<span><span class="co">#&gt; P-value (2-sided) : 3.310e-06</span></span>
+<span><span class="co">#&gt; 95% CI of diff    : [-0.9292, -0.5867]</span></span></code></pre></div>
+<hr>
+</div>
+<div class="section level2">
 <h2 id="figure-6a-time-course-translational-proteomics">Figure 6A: Time-Course Translational Proteomics<a class="anchor" aria-label="anchor" href="#figure-6a-time-course-translational-proteomics"></a>
 </h2>
 <p>Using real <strong>xOmicsShiny StrokeBrain_TimeCourse</strong> data
 to visualize protein expression trajectories across 5 recovery time
 points in ischemic stroke (StrkIp), sham surgery (ShamIp), and naive
 control (StrkC):</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Helper to resolve bundled package data</span></span>
 <span><span class="va">resolve_data</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">filename</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">pkg_path</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="va">filename</span>, package <span class="op">=</span> <span class="st">"cliomicplot"</span><span class="op">)</span></span>
@@ -546,7 +642,7 @@ control (StrkC):</p>
 </h2>
 <p>Tracking 6 key neuro-inflammatory markers across ischemic injury
 progression:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">immune_genes</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Mpeg1"</span>, <span class="st">"C1qa"</span>, <span class="st">"C3"</span>, <span class="st">"Trem2"</span>, <span class="st">"Tyrobp"</span>, <span class="st">"Itgam"</span><span class="op">)</span></span>
 <span><span class="va">immune_data</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">stroke_long</span>, <span class="va">Gene.Name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">immune_genes</span> <span class="op">&amp;</span> <span class="va">treatment</span> <span class="op">==</span> <span class="st">"StrkIp"</span><span class="op">)</span></span>
 <span><span class="va">immune_data</span><span class="op">$</span><span class="va">Day</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">immune_data</span><span class="op">$</span><span class="va">conc</span><span class="op">)</span></span>
@@ -572,7 +668,7 @@ progression:</p>
 <p>Using <strong>xOmicsShiny AgingHFCD_Metabolomics</strong> data to
 compare metabolite levels across four experimental groups with
 statistical annotations:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">aging_env</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/environment.html" class="external-link">new.env</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/load.html" class="external-link">load</a></span><span class="op">(</span><span class="fu">resolve_data</span><span class="op">(</span><span class="st">"AgingHFCD_Metabolomics.RData"</span><span class="op">)</span>, envir <span class="op">=</span> <span class="va">aging_env</span><span class="op">)</span></span>
 <span></span>
@@ -609,7 +705,7 @@ statistical annotations:</p>
 </h2>
 <p><code><a href="../reference/type_trials.html">type_trials()</a></code> visualizes oncology drug development
 portfolios categorized by clinical trial phase:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pipeline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  company <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AstraZeneca"</span>, <span class="st">"Roche"</span>, <span class="st">"MSD"</span>, <span class="st">"Lilly"</span>, <span class="st">"Hengrui"</span>,</span>
 <span>                  <span class="st">"Sanofi"</span>, <span class="st">"Novartis"</span>, <span class="st">"BMS"</span>, <span class="st">"J&amp;J"</span>, <span class="st">"Pfizer"</span>, <span class="st">"AbbVie"</span><span class="op">)</span>,</span>
@@ -650,7 +746,7 @@ portfolios categorized by clinical trial phase:</p>
 <p>Premier journals mandate unified composite figures with standardized
 bold panel labels (<strong>a</strong>, <strong>b</strong> or
 <strong>A</strong>, <strong>B</strong>) and synchronized typography:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_waterfall</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cliplot.html">cliplot</a></span><span class="op">(</span><span class="va">BestChange</span> <span class="op">~</span> <span class="va">Patient</span>, data <span class="op">=</span> <span class="va">imtrial</span>,</span>
 <span>                       type <span class="op">=</span> <span class="fu"><a href="../reference/type_waterfall.html">type_waterfall</a></span><span class="op">(</span></span>
 <span>                         show_labels  <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -691,7 +787,7 @@ bold panel labels (<strong>a</strong>, <strong>b</strong> or
 dimensions must match exact column widths in millimeters.</p>
 <p><code><a href="../reference/cli_journal_size.html">cli_journal_size()</a></code> provides presets for 9 premier
 publishers:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check Nature and Cell submission dimensions</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Nature 2-column width:"</span>, <span class="fu"><a href="../reference/cli_journal_size.html">cli_journal_size</a></span><span class="op">(</span><span class="st">"nature"</span>, <span class="fl">2</span><span class="op">)</span><span class="op">$</span><span class="va">width_mm</span>, <span class="st">"mm\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Nature 2-column width: 183 mm</span></span>
@@ -701,7 +797,7 @@ publishers:</p>
 <span><span class="co">#&gt; Science 2-column width: 183 mm</span></span></code></pre></div>
 <p>Export individual figures with <code><a href="../reference/cli_save.html">cli_save()</a></code> to verify
 format compliance and embed fonts:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Nature full-width composite figure export</span></span>
 <span><span class="va">p_comp</span> <span class="op">=</span> <span class="va">p_waterfall</span> <span class="op">+</span> <span class="va">p_swimmer</span></span>
 <span><span class="fu"><a href="../reference/cli_save.html">cli_save</a></span><span class="op">(</span><span class="va">p_comp</span>, <span class="st">"Figure_8_Nature.pdf"</span>, journal <span class="op">=</span> <span class="st">"nature"</span>, columns <span class="op">=</span> <span class="fl">2</span>, height_mm <span class="op">=</span> <span class="fl">120</span><span class="op">)</span></span>
@@ -744,7 +840,7 @@ profiles with clinical severity bands and sample size callouts
 millimeter trim sizes with <code><a href="../reference/cli_journal_size.html">cli_journal_size()</a></code> and
 <code><a href="../reference/cli_save.html">cli_save()</a></code>.</li>
 </ol>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Reset global settings</span></span>
 <span><span class="fu"><a href="../reference/clitheme.html">clitheme</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/clipar.html">clipar</a></span><span class="op">(</span>palette.qualitative <span class="op">=</span> <span class="st">"jco"</span>, stat.test <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
