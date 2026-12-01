@@ -2,17 +2,133 @@
 
 # **cliomicplot** _(*Publication-Ready Clinical & Multi-Omics Visualizations*)
 
+One-line formula grammar (`y ~ x | group`) for publication-grade
+clinical trial, single-cell, microbiome, proteomics, and systems biology
+figures in R. Built on `ggplot2` with Nature, Science, Cell, NEJM, and
+Lancet presets, built-in hypothesis testing, and automated SciFig QA
+checks.
+
+Read the full 25-chapter online handbook: **[Clinical and Omics Data
+Visualization in R with
+cliomicplot](https://vanhungtran.github.io/cliomicplot_book/)**
+
 ------------------------------------------------------------------------
 
-## Online Handbook
+## Publication Figure Showcase
 
-For an in-depth, chapter-by-chapter guide covering clinical trials,
-oncology response tracking, high-throughput omics, and coupled
-multi-network architectures (modeled after *circlize_book*), read the
-online book:
+Click any figure to open the high-resolution interactive zoom lightbox.
+Every plot below is reproduced directly from R code in the package
+vignettes and online handbook.
 
-👉 **[Clinical and Omics Data Visualization in R with
-cliomicplot](https://vanhungtran.github.io/cliomicplot_book/)**
+Microbiome Alpha Diversity Meta-Analysis (5,217 Gut Samples, 15 Cohorts)
+
+Microbiome & Biostatistics
+
+![Microbiome Alpha Diversity Meta-Analysis Synthesis
+Panel](reference/figures/hero_alpha_synthesis.png)
+
+2×2 publication composite combining
+[`type_pca_biplot()`](https://vanhungtran.github.io/cliomicplot/reference/type_pca_biplot.md)
+(18 diversity indices collapsing to 83.1% variance), ASV–singleton OLS
+invariance,
+[`type_cld_violin()`](https://vanhungtran.github.io/cliomicplot/reference/type_cld_violin.md)
+(Kruskal-Wallis + Dunn BH-FDR CLD pill badges across 16S primer
+regions), and a 68-study literature survey. [View full vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/microbiome-alpha-diversity.md)
+
+Multi-Arm Trial Trajectory with 95% CIs
+
+Clinical Trials
+
+![Multi-Arm Clinical Trial Trajectory with 95% CIs and Pairwise
+Testing](reference/figures/hero_clinical_trajectory.png)
+
+`type_trajectory(stat.test = “t.test”, stat.ci = TRUE, errorbar = “ci”, show_ci = TRUE)`
+overlays patient spaghetti paths, 95% CI ribbons, Student’s *t*
+crossbars, and visit-wise *P*-values with difference CIs. [Oncology
+vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/oncology.md)
+
+RECIST 1.1 Waterfall & Swimmer Composite
+
+Oncology
+
+![Phase II Oncology RECIST Waterfall and Swimmer
+Composite](reference/figures/hero_oncology_recist.png)
+
+Best target-lesion percentage change
+([`type_waterfall()`](https://vanhungtran.github.io/cliomicplot/reference/type_waterfall.md)
+with PR −30% / PD +20% thresholds) paired with patient-level response
+timelines and ongoing therapy indicators
+([`type_swimmer()`](https://vanhungtran.github.io/cliomicplot/reference/type_swimmer.md)).
+[Oncology vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/oncology.md)
+
+Multi-Contrast Transcriptomics Differential Expression (NCBI GEO
+GSE121212)
+
+Bulk RNA-seq
+
+![4-Panel Transcriptomics Volcano
+Composite](reference/figures/hero_volcano_composite.png)
+
+Four-contrast Nature-style composite generated with
+[`type_volcano()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano.md)
+comparing atopic dermatitis vs healthy skin, psoriasis vs healthy skin,
+head-to-head AD vs psoriasis, and longitudinal treatment normalization.
+[Volcano vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/volcano-plot.md)
+
+Coupled 4-Corner Environmental Network
+
+Systems Biology
+
+![Coupled 4-Corner Environmental and Microbiome
+Network](reference/figures/hero_env_network.png)
+
+Central modular microbiome co-occurrence network linked via Mantel and
+Spearman edges to four peripheral triangular correlation matrices
+([`cliplot_env_network()`](https://vanhungtran.github.io/cliomicplot/reference/cliplot_env_network.md)).
+[Coupled networks vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/coupled-networks.md)
+
+Clustered 18×18 Spearman Correlation Matrix
+
+Multi-Metric Omics
+
+![Clustered 18x18 Spearman Correlation
+Matrix](reference/figures/hero_alpha_corr.png)
+
+Ward.D2 hierarchically clustered correlation matrix
+(`type_correlation(cluster = TRUE, cluster_abs = TRUE)`) with automatic
+white/charcoal numeric text contrast. [Alpha diversity vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/microbiome-alpha-diversity.md)
+
+Single-Nucleus RNA-seq Atlas (35,151 Liver Nuclei, 9 Cell Types)
+
+Single-Cell Atlas
+
+![Single-Nucleus RNA-seq Multi-Panel
+Atlas](reference/figures/hero_snrna_atlas.png)
+
+Six-panel reproduction figure from GSE291616 pairing UMAP embeddings,
+canonical marker dot plots, treatment-group stratification, sample
+composition bars, barcode-rank curves, and QC filtration cascades.
+[Multi-omics reproduction vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/reproduce-nature-metabolism-microplastics.md)
+
+Targeted Liver Lipidomics 5-Panel Remodeling & Audit
+
+Lipidomics & Reproducibility
+
+![Targeted Liver Lipidomics 5-Panel
+Composite](reference/figures/hero_lipidomics.png)
+
+Five-panel composite integrating 19 lipid class log2 fold-changes,
+double-bond index (DBI) shifts, individual liver boxplots, species-level
+profiles, and a published-claim reproducibility audit (ST003776).
+[Multi-omics reproduction vignette
+→](https://vanhungtran.github.io/cliomicplot/articles/reproduce-nature-metabolism-microplastics.md)
 
 ------------------------------------------------------------------------
 
@@ -482,6 +598,13 @@ R](https://vanhungtran.github.io/cliomicplot_book/):
     — Published paper reproduction: Granzyme K+ CD8+ T cells in nasal
     polyps and cross-tissue chronic inflammation (Sun et al., *Nat
     Commun* 2024)
+  - [`vignette("reproduce-nature-metabolism-microplastics")`](https://vanhungtran.github.io/cliomicplot/articles/reproduce-nature-metabolism-microplastics.md)
+    — Published paper reproduction & audit: Nanoplastics-induced liver
+    lipidomics, snRNA-seq, proteomics, and histology (*Nat Metab* 2026)
+  - [`vignette("microbiome-alpha-diversity")`](https://vanhungtran.github.io/cliomicplot/articles/microbiome-alpha-diversity.md)
+    — Microbiome alpha diversity meta-analysis: 7-figure publication
+    suite across 5,217 samples (`type_pca_biplot`, `type_cld_violin`,
+    vertical Spearman `type_dendrogram`)
 
 ------------------------------------------------------------------------
 
@@ -498,7 +621,7 @@ R](https://vanhungtran.github.io/cliomicplot_book/):
 
 ## License
 
-MIT © 2026 Lucas VHH Tran
+MIT © 2026 Van Hung Huynh-Tran
 
 # Package index
 
