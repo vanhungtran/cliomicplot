@@ -55,3 +55,5 @@ immuno-oncology, and published paper reproductions.
   Polyps)](https://vanhungtran.github.io/cliomicplot/articles/recreate-nature-communications-polyps.md):
 - [Multi-Omics Reproduction & Audit: Nature Metabolism
   (Nanoplastics)](https://vanhungtran.github.io/cliomicplot/articles/reproduce-nature-metabolism-microplastics.md):
+- [Microbiome Alpha Diversity Meta-Analysis: Publication Figure
+  Suite](https://vanhungtran.github.io/cliomicplot/articles/microbiome-alpha-diversity.md):

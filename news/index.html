@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cliomicplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,22 @@
       <small>Source: <a href="https://github.com/vanhungtran/cliomicplot/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.9" id="cliomicplot-019">cliomicplot 0.1.9<a class="anchor" aria-label="anchor" href="#cliomicplot-019"></a></h2>
+<div class="section level3">
+<h3 id="microbiome-alpha-diversity-meta-analysis-suite--publication-plot-types-0-1-9">Microbiome Alpha Diversity Meta-Analysis Suite &amp; Publication Plot Types<a class="anchor" aria-label="anchor" href="#microbiome-alpha-diversity-meta-analysis-suite--publication-plot-types-0-1-9"></a></h3>
+<ul><li><p><strong>PCA Loading Biplot (<code><a href="../reference/type_pca_biplot.html">type_pca_biplot()</a></code>)</strong>: Computes principal component loadings directly from a numeric feature matrix (or accepts precomputed loadings) and draws origin-anchored loading vectors colored by feature category with dashed zero crosshairs, haloed <code>ggrepel</code> labels, and automatic variance-explained axis labels and subtitles.</p></li>
+<li><p><strong>Dunn Post-Hoc CLD Violin-Boxplot (<code><a href="../reference/type_cld_violin.html">type_cld_violin()</a></code>, <code><a href="../reference/cli_calc_cld.html">cli_calc_cld()</a></code>)</strong>: Computes Kruskal-Wallis omnibus tests (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, df, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>η</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\eta^2</annotation></semantics></math>) and tie-corrected Dunn’s post-hoc pairwise comparisons with BH-FDR adjustment in base R, assigning Compact Letter Display (CLD) pill badges above layered raindrop-violin-boxplot distributions with sample-size x-axis labels.</p></li>
+<li>
+<p><strong>Enhanced Dendrogram &amp; Clustered Correlation Heatmaps</strong>:</p>
+<ul><li>
+<code><a href="../reference/type_dendrogram.html">type_dendrogram()</a></code> adds column-wise correlation distance (<code>dist_method = "spearman"</code> / <code>"pearson"</code> using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">1 - |r|</annotation></semantics></math>), vertical orientation (<code>orientation = "vertical"</code>), category-colored leaf dots, and angled bold leaf labels.</li>
+<li>
+<code><a href="../reference/type_correlation.html">type_correlation()</a></code> now clusters prior to triangle masking, supports <code>cluster_abs = TRUE</code> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">1 - |r|</annotation></semantics></math>), <code>hclust_method = "ward.D2"</code>, and <code>show_stars = FALSE</code> for clean high-dimensional matrices.</li>
+</ul></li>
+<li><p><strong>Bundled Alpha Diversity Meta-Analysis Dataset &amp; Vignette</strong>: Bundled <code>inst/extdata/microbiome_alpha_diversity.rds</code> (5,217 gut microbiome samples across 15 cohorts, 18 alpha diversity metrics, 5 16S rRNA hypervariable regions, and a 68-paper literature survey; BSD-3-Clause, MauroIb) with a full reproducible vignette (<code>vignettes/microbiome-alpha-diversity.Rmd</code>).</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.8" id="cliomicplot-018">cliomicplot 0.1.8<a class="anchor" aria-label="anchor" href="#cliomicplot-018"></a></h2>
 <div class="section level3">

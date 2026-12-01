@@ -25,7 +25,10 @@ type_correlation(
   tile_border_width = NULL,
   legend_title = "Correlation",
   legend_barheight = 55,
-  legend_barwidth = 8
+  legend_barwidth = 8,
+  hclust_method = "ward.D2",
+  cluster_abs = FALSE,
+  show_stars = TRUE
 )
 ```
 
@@ -106,6 +109,21 @@ type_correlation(
 - legend_barwidth:
 
   Width of colorbar (default 8, or a grid unit).
+
+- hclust_method:
+
+  Hierarchical clustering agglomeration method when `cluster = TRUE`
+  (default `"ward.D2"`).
+
+- cluster_abs:
+
+  Logical. When `cluster = TRUE`, cluster by \\1 - \|r\|\\ if `TRUE`, or
+  \\1 - r\\ if `FALSE` (default).
+
+- show_stars:
+
+  Logical. Show significance asterisks below correlation values (default
+  `TRUE`). Set `FALSE` for crisp numeric matrices.
 
 ## Value
 

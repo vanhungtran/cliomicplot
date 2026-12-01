@@ -130,6 +130,8 @@ The main plotting function and layer helpers.
   : Heatmap Type
 - [`type_pca()`](https://vanhungtran.github.io/cliomicplot/reference/type_pca.md)
   : PCA Plot Type
+- [`type_pca_biplot()`](https://vanhungtran.github.io/cliomicplot/reference/type_pca_biplot.md)
+  : PCA Loading Biplot Plot Type
 - [`type_ma()`](https://vanhungtran.github.io/cliomicplot/reference/type_ma.md)
   : MA Plot Type
 - [`type_correlation()`](https://vanhungtran.github.io/cliomicplot/reference/type_correlation.md)
@@ -150,6 +152,11 @@ The main plotting function and layer helpers.
   : Split Violin Plot Type
 - [`geom_split_violin()`](https://vanhungtran.github.io/cliomicplot/reference/geom_split_violin.md)
   : Split and Half Violin Geom
+- [`type_cld_violin()`](https://vanhungtran.github.io/cliomicplot/reference/type_cld_violin.md)
+  : Publication Violin-Boxplot with Dunn CLD Pill Badges
+- [`cli_calc_cld()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_cld.md)
+  : Compute Kruskal-Wallis Test, Dunn's Post-Hoc Comparisons, and
+  Compact Letters
 - [`type_ecology_raincloud()`](https://vanhungtran.github.io/cliomicplot/reference/type_ecology_raincloud.md)
   [`type_half_boxed()`](https://vanhungtran.github.io/cliomicplot/reference/type_ecology_raincloud.md)
   : Ecology Half-Boxed Raincloud Plot Type
@@ -297,6 +304,8 @@ Curated clinical cohorts and multi-omics reference datasets.
   : Chord Diagram Type
 - [`type_circular_bar()`](https://vanhungtran.github.io/cliomicplot/reference/type_circular_bar.md)
   : Circular Barplot Type
+- [`type_cld_violin()`](https://vanhungtran.github.io/cliomicplot/reference/type_cld_violin.md)
+  : Publication Violin-Boxplot with Dunn CLD Pill Badges
 - [`type_composition()`](https://vanhungtran.github.io/cliomicplot/reference/type_composition.md)
   : Cellular & Taxonomic Lineage Composition Stacked Bars with Clinical
   Track
@@ -391,6 +400,8 @@ Curated clinical cohorts and multi-omics reference datasets.
   : Expression Pattern Clustering Type
 - [`type_pca()`](https://vanhungtran.github.io/cliomicplot/reference/type_pca.md)
   : PCA Plot Type
+- [`type_pca_biplot()`](https://vanhungtran.github.io/cliomicplot/reference/type_pca_biplot.md)
+  : PCA Loading Biplot Plot Type
 - [`type_points()`](https://vanhungtran.github.io/cliomicplot/reference/type_points.md)
   : Scatter plot type
 - [`type_polygon_network()`](https://vanhungtran.github.io/cliomicplot/reference/type_polygon_network.md)

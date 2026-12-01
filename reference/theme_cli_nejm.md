@@ -1,6 +1,7 @@
 # New England Journal of Medicine (NEJM) Theme
 
-Clean clinical trial typography with subtle horizontal reference lines.
+Clean clinical trial typography with subtle horizontal reference lines
+and centered title.
 
 ## Usage
 

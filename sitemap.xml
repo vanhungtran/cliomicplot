@@ -9,6 +9,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/articles/coupled-networks.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/articles/index.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/articles/journal-plots.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/articles/microbiome-alpha-diversity.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/articles/microbiome-mgwas.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/articles/multiomics.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/articles/oncology.html</loc></url>
@@ -29,6 +30,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/calc_giant_component_size.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/calc_natural_connectivity.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/calc_zipi.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_cld.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_env_links.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_gsea_running.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_ora.html</loc></url>
@@ -119,6 +121,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_bubble_square.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_chord.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_circular_bar.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_cld_violin.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_composition.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_confusion.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_connected.html</loc></url>
@@ -164,6 +167,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_pathology_boxplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_pattern.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_pca.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_pca_biplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_points.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_polygon_network.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_qq.html</loc></url>
