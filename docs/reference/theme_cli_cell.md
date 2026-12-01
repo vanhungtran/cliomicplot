@@ -1,7 +1,7 @@
 # Cell Press Theme
 
-Structured open axes and compact labels conforming to Cell and Molecular
-Cell guidelines.
+Structured open axes with heavy authoritative rules conforming to Cell
+and Molecular Cell guidelines.
 
 ## Usage
 

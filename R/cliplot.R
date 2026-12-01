@@ -226,24 +226,36 @@ cliplot.default = function(
   if (!isTRUE(settings$skip_postprocess)) {
     # ---- Apply labels ----
     if (!inherits(p, "wrapped_patch") && !inherits(p, "patchwork")) {
+      types_own_legend <- c("pca_biplot", "biplot", "cld_violin", "violin_cld", "dendrogram")
       guide_title = settings$by_name %||% "Group"
-      p = p +
-        ggplot2::labs(
-          title    = settings$title,
-          subtitle = settings$subtitle,
-          caption  = settings$caption,
-          x        = settings$xlab,
-          y        = settings$ylab,
-          fill     = guide_title
-        )
-      has_col <- any(vapply(p$layers, function(l) any(c("colour", "color") %in% names(l$mapping)), logical(1)))
-      if (has_col) {
-        p = p + ggplot2::labs(color = guide_title)
+      if (settings$type_name %in% types_own_legend) {
+        p = p +
+          ggplot2::labs(
+            title    = settings$title,
+            subtitle = settings$subtitle,
+            caption  = settings$caption,
+            x        = settings$xlab,
+            y        = settings$ylab
+          )
+      } else {
+        p = p +
+          ggplot2::labs(
+            title    = settings$title,
+            subtitle = settings$subtitle,
+            caption  = settings$caption,
+            x        = settings$xlab,
+            y        = settings$ylab,
+            fill     = guide_title
+          )
+        has_col <- any(vapply(p$layers, function(l) any(c("colour", "color") %in% names(l$mapping)), logical(1)))
+        if (has_col) {
+          p = p + ggplot2::labs(color = guide_title)
+        }
       }
     }
 
     # ---- Apply color palette ----
-    types_with_custom_scales <- c("module_compare", "cross_network", "module_overlap", "heatmap", "bubble_heatmap", "correlation", "sharing_heatmap", "bubble_matrix", "env_network")
+    types_with_custom_scales <- c("module_compare", "cross_network", "module_overlap", "heatmap", "bubble_heatmap", "correlation", "sharing_heatmap", "bubble_matrix", "env_network", "pca_biplot", "biplot", "cld_violin", "violin_cld", "dendrogram")
     if (!is.null(settings$by) && !(settings$type_name %in% types_with_custom_scales)) {
       p = apply_palette(p, settings)
     }
@@ -301,6 +313,18 @@ cliplot.default = function(
       p = p + ggplot2::theme(
         panel.grid   = ggplot2::element_blank(),
         panel.border = ggplot2::element_blank()
+      )
+    }
+
+    # ---- Maintain clean leaf-axis styling for vertical dendrograms ----
+    if (identical(settings$type_name, "dendrogram") && isTRUE(settings$dend_vertical)) {
+      p = p + ggplot2::theme(
+        axis.text.x        = ggplot2::element_blank(),
+        axis.ticks.x       = ggplot2::element_blank(),
+        axis.line.x        = ggplot2::element_blank(),
+        axis.title.x       = ggplot2::element_blank(),
+        panel.grid.major.x = ggplot2::element_blank(),
+        plot.margin        = ggplot2::margin(t = 5, r = 15, b = 38, l = 15, unit = "pt")
       )
     }
   }
@@ -434,7 +458,8 @@ cliplot.data.frame = function(
   type_name = if (inherits(type, "cliplot_type")) type$name else type
 
   # PCA, correlation, and module types need the full data matrix, not just two columns
-  if (type_name %in% c("pca", "correlation", "roc", "gsea", "upset",
+  if (type_name %in% c("pca", "pca_biplot", "biplot", "dendrogram",
+                           "correlation", "roc", "gsea", "upset",
                            "venn", "slope", "confusion", "donut",
                            "module_trait", "module_env", "module_cor",
                            "module_compare", "cross_network",
@@ -575,6 +600,8 @@ resolve_type = function(type) {
     violin      = type_violin,
     split_violin = type_split_violin,
     split_vln   = type_split_violin,
+    cld_violin  = type_cld_violin,
+    violin_cld  = type_cld_violin,
     volcano     = type_volcano,
     forest      = type_forest,
     km          = type_km,
@@ -582,6 +609,8 @@ resolve_type = function(type) {
     swimmer     = type_swimmer,
     heatmap     = type_heatmap,
     pca         = type_pca,
+    pca_biplot  = type_pca_biplot,
+    biplot      = type_pca_biplot,
     ma          = type_ma,
     correlation = type_correlation,
     text        = type_text,

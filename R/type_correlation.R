@@ -28,6 +28,12 @@
 #' @param legend_title Legend title for colorbar (default "Correlation").
 #' @param legend_barheight Height of colorbar (default 55, or a grid unit).
 #' @param legend_barwidth Width of colorbar (default 8, or a grid unit).
+#' @param hclust_method Hierarchical clustering agglomeration method when
+#'   \code{cluster = TRUE} (default \code{"ward.D2"}).
+#' @param cluster_abs Logical. When \code{cluster = TRUE}, cluster by
+#'   \eqn{1 - |r|} if \code{TRUE}, or \eqn{1 - r} if \code{FALSE} (default).
+#' @param show_stars Logical. Show significance asterisks below correlation
+#'   values (default \code{TRUE}). Set \code{FALSE} for crisp numeric matrices.
 #'
 #' @return A cliplot_type object for use with \code{\link{cliplot}}.
 #'
@@ -59,7 +65,10 @@ type_correlation = function(
     tile_border_width = NULL,
     legend_title      = "Correlation",
     legend_barheight  = 55,
-    legend_barwidth   = 8
+    legend_barwidth   = 8,
+    hclust_method     = "ward.D2",
+    cluster_abs       = FALSE,
+    show_stars        = TRUE
 ) {
   cliplot_type(
     data = function(settings, ...) {
@@ -95,14 +104,28 @@ type_correlation = function(
       # Compute correlation
       cor_mat = stats::cor(mat, use = "pairwise.complete.obs", method = method)
 
-      # Compute p-values
-      p_mat = matrix(NA, ncol(cor_mat), ncol(cor_mat))
+      # Compute p-values only when needed
+      p_mat = matrix(NA_real_, ncol(cor_mat), ncol(cor_mat))
       dimnames(p_mat) = dimnames(cor_mat)
-      for (i in 1:ncol(mat)) {
-        for (j in 1:ncol(mat)) {
-          p_mat[i, j] = stats::cor.test(mat[, i], mat[, j], method = method)$p.value
+      if (isTRUE(show_stars)) {
+        for (i in seq_len(ncol(mat))) {
+          for (j in seq_len(ncol(mat))) {
+            p_mat[i, j] = suppressWarnings(
+              stats::cor.test(mat[, i], mat[, j], method = method, exact = FALSE)$p.value
+            )
+          }
         }
       }
+
+      # Cluster BEFORE triangle masking so as.dist() never sees NAs
+      if (isTRUE(cluster)) {
+        d_mat = if (isTRUE(cluster_abs)) 1 - abs(cor_mat) else 1 - cor_mat
+        d_mat[is.na(d_mat)] = 1
+        ord = stats::hclust(stats::as.dist(d_mat), method = hclust_method)$order
+        cor_mat = cor_mat[ord, ord, drop = FALSE]
+        p_mat   = p_mat[ord, ord, drop = FALSE]
+      }
+      ordered_vars = colnames(cor_mat)
 
       # Reshape
       if (type == "upper") {
@@ -111,27 +134,29 @@ type_correlation = function(
       } else if (type == "lower") {
         cor_mat[upper.tri(cor_mat, diag = !show_diag)] = NA
         p_mat[upper.tri(p_mat, diag = !show_diag)] = NA
-      }
-
-      # Cluster
-      if (cluster) {
-        ord = stats::hclust(stats::as.dist(1 - cor_mat))$order
-        cor_mat = cor_mat[ord, ord]
-        p_mat   = p_mat[ord, ord]
+      } else if (type == "full" && !isTRUE(show_diag)) {
+        diag(cor_mat) = NA
+        diag(p_mat) = NA
       }
 
       # Melt
       melted_cor = reshape2::melt(cor_mat, na.rm = TRUE)
       names(melted_cor) = c("Var1", "Var2", "Correlation")
-      melted_p = reshape2::melt(p_mat, na.rm = TRUE)
-      melted_cor$PValue = melted_p$value
+      melted_p = reshape2::melt(p_mat, na.rm = FALSE)
+      names(melted_p) = c("Var1", "Var2", "PValue")
+      melted_cor = merge(melted_cor, melted_p, by = c("Var1", "Var2"), sort = FALSE)
+      melted_cor$Var1 = factor(as.character(melted_cor$Var1), levels = ordered_vars)
+      melted_cor$Var2 = factor(as.character(melted_cor$Var2),
+                               levels = if (type == "full") rev(ordered_vars) else ordered_vars)
 
       # Significance stars
       melted_cor$Stars = ""
-      melted_cor$Stars[melted_cor$PValue < sig_level] = "*"
-      melted_cor$Stars[melted_cor$PValue < 0.01]  = "**"
-      melted_cor$Stars[melted_cor$PValue < 0.001] = "***"
-      melted_cor$TextColor = ifelse(abs(melted_cor$Correlation) > 0.55,
+      if (isTRUE(show_stars)) {
+        melted_cor$Stars[!is.na(melted_cor$PValue) & melted_cor$PValue < sig_level] = "*"
+        melted_cor$Stars[!is.na(melted_cor$PValue) & melted_cor$PValue < 0.01]  = "**"
+        melted_cor$Stars[!is.na(melted_cor$PValue) & melted_cor$PValue < 0.001] = "***"
+      }
+      melted_cor$TextColor = ifelse(abs(melted_cor$Correlation) > 0.52,
                                     "white", "#20242A")
 
       settings$cor_data = melted_cor

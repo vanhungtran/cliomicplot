@@ -8,25 +8,53 @@ type_dendrogram(
   dist_method = "euclidean",
   hclust_method = "complete",
   k = NULL,
+  orientation = c("horizontal", "vertical"),
+  leaf_groups = NULL,
+  leaf_labels = NULL,
+  leaf_colors = NULL,
+  show_leaf_points = TRUE,
+  leaf_angle = 50,
   linewidth = 0.6,
   leaf_size = 3
 )
 }
 \arguments{
-\item{dist_method}{Distance method: "euclidean", "manhattan", etc.}
+\item{dist_method}{Distance method: \code{"euclidean"}, \code{"manhattan"},
+\code{"spearman"} (column correlation distance \eqn{1 - |r|}), or
+\code{"pearson"} (column correlation distance \eqn{1 - |r|}).}
 
-\item{hclust_method}{Clustering method: "complete", "ward.D2", etc.}
+\item{hclust_method}{Clustering method: \code{"complete"}, \code{"ward.D2"}, etc.}
 
-\item{k}{Number of clusters to color (default NULL = no coloring)}
+\item{k}{Number of clusters to color (default NULL = no coloring).}
 
-\item{linewidth}{Line width (default 0.6)}
+\item{orientation}{Orientation of the tree: \code{"horizontal"} (default) or
+\code{"vertical"}.}
 
-\item{leaf_size}{Leaf label size (default 3)}
+\item{leaf_groups}{Optional named character vector mapping leaf names to
+categories for coloring points and labels.}
+
+\item{leaf_labels}{Optional named character vector mapping leaf names to clean
+display labels.}
+
+\item{leaf_colors}{Optional named color vector for \code{leaf_groups}.}
+
+\item{show_leaf_points}{Logical. Draw colored dots at leaf tips in vertical
+mode (default \code{TRUE}).}
+
+\item{leaf_angle}{Numeric label rotation angle in vertical mode (default 50).}
+
+\item{linewidth}{Line width (default 0.6).}
+
+\item{leaf_size}{Leaf label size (default 3).}
 }
 \value{
 A cliplot_type object
 }
 \description{
 Creates a dendrogram (hierarchical clustering tree) from
-  data. Automatically clusters rows and displays the tree structure.
+  data. Supports row-wise distance clustering (\code{"euclidean"},
+  \code{"manhattan"}) and column-wise correlation distance clustering
+  (\code{"spearman"}, \code{"pearson"}, using \eqn{1 - |r|}), in either
+  horizontal or vertical orientation with category-colored leaf points and
+  angled labels.
 }

@@ -67,6 +67,7 @@ reference:
       - type_sharing_heatmap
       - type_heatmap
       - type_pca
+      - type_pca_biplot
       - type_ma
       - type_correlation
       - type_boxplot
@@ -75,6 +76,8 @@ reference:
       - type_violin
       - type_split_violin
       - geom_split_violin
+      - type_cld_violin
+      - cli_calc_cld
       - type_ecology_raincloud
       - type_half_boxed
       - type_bubble_heatmap
@@ -158,3 +161,4 @@ articles:
       - recreate-paper
       - recreate-nature-communications-polyps
       - reproduce-nature-metabolism-microplastics
+      - microbiome-alpha-diversity

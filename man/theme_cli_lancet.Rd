@@ -15,5 +15,5 @@ theme_cli_lancet(base_size = 10, base_family = "")
 A ggplot2 theme.
 }
 \description{
-Classic clinical journal typography with subtle grid lines.
+Classic clinical journal typography with thin editorial axes and horizontal reference grid lines.
 }

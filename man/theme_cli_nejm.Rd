@@ -15,5 +15,5 @@ theme_cli_nejm(base_size = 10, base_family = "")
 A ggplot2 theme.
 }
 \description{
-Clean clinical trial typography with subtle horizontal reference lines.
+Clean clinical trial typography with subtle horizontal reference lines and centered title.
 }

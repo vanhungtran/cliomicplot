@@ -22,7 +22,10 @@ type_correlation(
   tile_border_width = NULL,
   legend_title = "Correlation",
   legend_barheight = 55,
-  legend_barwidth = 8
+  legend_barwidth = 8,
+  hclust_method = "ward.D2",
+  cluster_abs = FALSE,
+  show_stars = TRUE
 )
 }
 \arguments{
@@ -63,6 +66,15 @@ from 0.8 for <=15 variables down to 0.18 for 50 variables.}
 \item{legend_barheight}{Height of colorbar (default 55, or a grid unit).}
 
 \item{legend_barwidth}{Width of colorbar (default 8, or a grid unit).}
+
+\item{hclust_method}{Hierarchical clustering agglomeration method when
+\code{cluster = TRUE} (default \code{"ward.D2"}).}
+
+\item{cluster_abs}{Logical. When \code{cluster = TRUE}, cluster by
+\eqn{1 - |r|} if \code{TRUE}, or \eqn{1 - r} if \code{FALSE} (default).}
+
+\item{show_stars}{Logical. Show significance asterisks below correlation
+values (default \code{TRUE}). Set \code{FALSE} for crisp numeric matrices.}
 }
 \value{
 A cliplot_type object for use with \code{\link{cliplot}}.

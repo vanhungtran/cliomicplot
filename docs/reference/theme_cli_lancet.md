@@ -1,6 +1,7 @@
 # The Lancet Theme
 
-Classic clinical journal typography with subtle grid lines.
+Classic clinical journal typography with thin editorial axes and
+horizontal reference grid lines.
 
 ## Usage
 

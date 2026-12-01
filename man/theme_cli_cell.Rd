@@ -15,5 +15,5 @@ theme_cli_cell(base_size = 10, base_family = "")
 A ggplot2 theme.
 }
 \description{
-Structured open axes and compact labels conforming to Cell and Molecular Cell guidelines.
+Structured open axes with heavy authoritative rules conforming to Cell and Molecular Cell guidelines.
 }

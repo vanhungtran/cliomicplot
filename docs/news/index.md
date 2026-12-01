@@ -1,5 +1,45 @@
 # Changelog
 
+## cliomicplot 0.1.9
+
+### Microbiome Alpha Diversity Meta-Analysis Suite & Publication Plot Types
+
+- **PCA Loading Biplot
+  ([`type_pca_biplot()`](https://vanhungtran.github.io/cliomicplot/reference/type_pca_biplot.md))**:
+  Computes principal component loadings directly from a numeric feature
+  matrix (or accepts precomputed loadings) and draws origin-anchored
+  loading vectors colored by feature category with dashed zero
+  crosshairs, haloed `ggrepel` labels, and automatic variance-explained
+  axis labels and subtitles.
+
+- **Dunn Post-Hoc CLD Violin-Boxplot
+  ([`type_cld_violin()`](https://vanhungtran.github.io/cliomicplot/reference/type_cld_violin.md),
+  [`cli_calc_cld()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_cld.md))**:
+  Computes Kruskal-Wallis omnibus tests ($`H`$, df, $`P`$, $`\eta^2`$)
+  and tie-corrected Dunn’s post-hoc pairwise comparisons with BH-FDR
+  adjustment in base R, assigning Compact Letter Display (CLD) pill
+  badges above layered raindrop-violin-boxplot distributions with
+  sample-size x-axis labels.
+
+- **Enhanced Dendrogram & Clustered Correlation Heatmaps**:
+
+  - [`type_dendrogram()`](https://vanhungtran.github.io/cliomicplot/reference/type_dendrogram.md)
+    adds column-wise correlation distance (`dist_method = "spearman"` /
+    `"pearson"` using $`1 - |r|`$), vertical orientation
+    (`orientation = "vertical"`), category-colored leaf dots, and angled
+    bold leaf labels.
+  - [`type_correlation()`](https://vanhungtran.github.io/cliomicplot/reference/type_correlation.md)
+    now clusters prior to triangle masking, supports
+    `cluster_abs = TRUE` ($`1 - |r|`$), `hclust_method = "ward.D2"`, and
+    `show_stars = FALSE` for clean high-dimensional matrices.
+
+- **Bundled Alpha Diversity Meta-Analysis Dataset & Vignette**: Bundled
+  `inst/extdata/microbiome_alpha_diversity.rds` (5,217 gut microbiome
+  samples across 15 cohorts, 18 alpha diversity metrics, 5 16S rRNA
+  hypervariable regions, and a 68-paper literature survey; BSD-3-Clause,
+  MauroIb) with a full reproducible vignette
+  (`vignettes/microbiome-alpha-diversity.Rmd`).
+
 ## cliomicplot 0.1.8
 
 ### Multi-Omics Bare Biomarker ORA & Longitudinal Trajectory Hypothesis Testing
