@@ -366,7 +366,102 @@ p_annot
 
 ------------------------------------------------------------------------
 
-## 8. Publication Dimensions & Vector Export
+## 8. `volcano3D` Color Concept & Three-Way Polar / 3D Volcano Plots
+
+Following the **volcano3D** methodology (Goldmann & Lewis, *Cell
+Reports* 2019), `cliomicplot` extends standard two-group volcano plots
+in two ways:
+
+1.  **High-contrast RGB-CMY + `grey60` color concept in
+    [`type_volcano()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano.md)**:
+    Set `color_concept = "volcano3d"` (or `"significance"` for a
+    continuous signed `-log10(P)` diverging gradient), together with
+    `label_top`, `show_counts = TRUE`, and `size_by_sig = TRUE`.
+2.  **Three-way radial polar & 3D cylindrical volcano plots
+    ([`cli_calc_polar()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_polar.md),
+    [`type_volcano_polar()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano_polar.md),
+    [`cliplot_volcano3d()`](https://vanhungtran.github.io/cliomicplot/reference/cliplot_volcano3d.md))**:
+    Map three clinical classes simultaneously (here **AD**,
+    **Psoriasis**, and **Healthy**) onto a 7-sector color wheel: `NS`
+    (`grey60`), single-disease enrichment (`AD+` = red, `PSO+` = green3,
+    `Healthy+` = blue), and shared two-group enrichment (`AD+PSO+` =
+    gold2, `PSO+Healthy+` = cyan, `AD+Healthy+` = purple).
+
+``` r
+
+p_v3d_1 <- cliplot(
+  -log10(padj) ~ log2FC,
+  data = series$ad_vs_hc,
+  type = type_volcano(
+    pval_cutoff   = 0.01,
+    fc_cutoff     = 1.5,
+    color_concept = "volcano3d",
+    label_top     = 5,
+    show_counts   = TRUE,
+    size_by_sig   = TRUE
+  ),
+  preset   = "nature",
+  title    = "AD vs. Healthy (volcano3D Color Concept)",
+  subtitle = "Red/Blue vs. grey60 | Top 5 Up/Down + Counts"
+)
+
+p_v3d_2 <- cliplot(
+  -log10(padj) ~ log2FC,
+  data = series$pso_vs_hc,
+  type = type_volcano(
+    pval_cutoff   = 0.001,
+    fc_cutoff     = 2.0,
+    color_concept = "significance",
+    label_top     = 5,
+    show_counts   = TRUE,
+    size_by_sig   = TRUE
+  ),
+  preset   = "nature",
+  title    = "Psoriasis vs. Healthy (Significance Gradient)",
+  subtitle = "Continuous signed -log10(P) diverging scale"
+)
+
+p_v3d_1 | p_v3d_2
+```
+
+![](volcano-plot_files/figure-html/fig7-volcano3d-2d-1.png)
+
+``` r
+
+pol <- cli_calc_polar(
+  contrasts = list("AD" = series$ad_vs_hc, "PSO" = series$pso_vs_hc),
+  baseline  = "Healthy",
+  pcutoff   = 0.01,
+  fc_cutoff = 1.5
+)
+
+p_polar <- cliplot(
+  data = pol,
+  type = type_volcano_polar(label_top = 3),
+  preset   = "nature",
+  title    = "Three-Way Radial Polar Volcano (GSE121212)",
+  subtitle = "AD vs. Psoriasis vs. Healthy | 7-Sector volcano3D Palette"
+)
+
+p_3d_static <- cliplot_volcano3d(
+  pol,
+  interactive = FALSE,
+  label_top   = 2,
+  title       = "3D Cylindrical Volcano Projection"
+)
+
+p_polar | p_3d_static
+```
+
+![](volcano-plot_files/figure-html/fig8-volcano3d-polar-1.png)
+
+For interactive exploration in HTML reports, set `interactive = TRUE`
+inside `cliplot_volcano3d(pol, interactive = TRUE)` to launch a 3D
+`plotly` cylindrical scatter widget with gene-level hover tooltips.
+
+------------------------------------------------------------------------
+
+## 9. Publication Dimensions & Vector Export
 
 [`cli_journal_size()`](https://vanhungtran.github.io/cliomicplot/reference/cli_journal_size.md)
 provides column specifications for target publishers:

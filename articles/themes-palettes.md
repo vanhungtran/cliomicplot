@@ -195,11 +195,11 @@ genomic, accessibility, and diverging families:
 
 all_pals <- cli_palette_list()
 cat(sprintf("Total available palettes: %d\n", length(all_pals)))
-#> Total available palettes: 58
+#> Total available palettes: 59
 cat("Representative selection:\n")
 #> Representative selection:
 cat(paste(head(all_pals, 24), collapse = ", "))
-#> jco, nejm, lancet, nature, science, cell, scifig, pathology, nature_pathology, ecology, reseeding, okabe_ito, tableau10, tol_muted, heatmap_rdbu, heatmap_rdylbu, heatmap_prgn, volcano, pastel, soft, neon, cyberpunk, blues, reds
+#> jco, nejm, lancet, nature, science, cell, scifig, pathology, nature_pathology, ecology, reseeding, okabe_ito, tableau10, tol_muted, heatmap_rdbu, heatmap_rdylbu, heatmap_prgn, volcano, volcano3d, pastel, soft, neon, cyberpunk, blues
 ```
 
 ------------------------------------------------------------------------

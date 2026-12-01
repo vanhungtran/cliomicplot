@@ -35,6 +35,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_env_links.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_gsea_running.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_ora.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_calc_polar.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_cor_diff_test.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_demo_vitality_multiomics.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cli_env_network_data.html</loc></url>
@@ -62,6 +63,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cliplot_interactive.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cliplot_module_preservation.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/cliplot_network_robustness.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/cliplot_volcano3d.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/clitheme.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/clitheme_list.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/clitheme_md.html</loc></url>
@@ -195,6 +197,7 @@
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_venn.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_violin.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_volcano.html</loc></url>
+<url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_volcano_polar.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_waffle.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_waterfall.html</loc></url>
 <url><loc>https://vanhungtran.github.io/cliomicplot/reference/type_zipi.html</loc></url>

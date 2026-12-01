@@ -725,6 +725,13 @@ The main plotting function and layer helpers.
 
 - [`type_volcano()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano.md)
   : Volcano Plot Type
+- [`type_volcano_polar()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano_polar.md)
+  : Three-Way Polar Volcano Plot Type
+- [`cli_calc_polar()`](https://vanhungtran.github.io/cliomicplot/reference/cli_calc_polar.md)
+  : Compute Three-Way Polar Coordinates for 3D / Radial Volcano Plots
+- [`cliplot_volcano3d()`](https://vanhungtran.github.io/cliomicplot/reference/cliplot_volcano3d.md)
+  : 3D Cylindrical Volcano Plot (Interactive Plotly or Static
+  Perspective)
 - [`type_forest()`](https://vanhungtran.github.io/cliomicplot/reference/type_forest.md)
   : Forest Plot Type
 - [`type_km()`](https://vanhungtran.github.io/cliomicplot/reference/type_km.md)
@@ -1087,6 +1094,8 @@ Curated clinical cohorts and multi-omics reference datasets.
   : Violin Plot Type
 - [`type_volcano()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano.md)
   : Volcano Plot Type
+- [`type_volcano_polar()`](https://vanhungtran.github.io/cliomicplot/reference/type_volcano_polar.md)
+  : Three-Way Polar Volcano Plot Type
 - [`type_waffle()`](https://vanhungtran.github.io/cliomicplot/reference/type_waffle.md)
   : Waffle Chart Type
 - [`type_waterfall()`](https://vanhungtran.github.io/cliomicplot/reference/type_waterfall.md)
