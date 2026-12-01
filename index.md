@@ -569,6 +569,10 @@ R](https://vanhungtran.github.io/cliomicplot_book/):
     — Journal trim sizing (`cli_journal_size`) and
     [`cli_scifig_qa()`](https://vanhungtran.github.io/cliomicplot/reference/cli_scifig_qa.md)
     compliance gate
+  - [`vignette("distributions-statistics")`](https://vanhungtran.github.io/cliomicplot/articles/distributions-statistics.md)
+    — 14 distribution and statistical plot types (boxplots, violin
+    anatomies, split/CLD violins, rainclouds, ridgelines, densities,
+    histograms, Q-Q, beeswarm, jitter, 2D contours)
 - **Part II: Clinical Trials & Survival Analysis**:
   - [`vignette("oncology")`](https://vanhungtran.github.io/cliomicplot/articles/oncology.md)
     — Kaplan-Meier milestones, Cox forest plots, RECIST waterfall,

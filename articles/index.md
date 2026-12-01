@@ -2,8 +2,8 @@
 
 ### Part I — Graphic Grammar and Design System
 
-Core grammar, layer composition, journal typography, trim sizing, and
-SciFig quality assurance.
+Core grammar, layer composition, journal typography, trim sizing, SciFig
+quality assurance, and statistical distributions.
 
 - [Getting Started with
   cliomicplot](https://vanhungtran.github.io/cliomicplot/articles/cliomicplot.md):
@@ -11,6 +11,8 @@ SciFig quality assurance.
   cliomicplot](https://vanhungtran.github.io/cliomicplot/articles/themes-palettes.md):
 - [Nature/Cell/Science-Quality Figures with
   cliomicplot](https://vanhungtran.github.io/cliomicplot/articles/journal-plots.md):
+- [Distributions and Statistical
+  Visualizations](https://vanhungtran.github.io/cliomicplot/articles/distributions-statistics.md):
 
 ### Part II — Clinical Trials and Survival Analysis
 

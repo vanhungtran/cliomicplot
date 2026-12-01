@@ -6,6 +6,7 @@ articles:
   case-study-cancer-immunotherapy: case-study-cancer-immunotherapy.html
   cliomicplot: cliomicplot.html
   coupled-networks: coupled-networks.html
+  distributions-statistics: distributions-statistics.html
   journal-plots: journal-plots.html
   microbiome-alpha-diversity: microbiome-alpha-diversity.html
   microbiome-mgwas: microbiome-mgwas.html
@@ -16,7 +17,7 @@ articles:
   reproduce-nature-metabolism-microplastics: reproduce-nature-metabolism-microplastics.html
   themes-palettes: themes-palettes.html
   volcano-plot: volcano-plot.html
-last_built: 2026-12-01T08:54Z
+last_built: 2026-12-01T09:02Z
 urls:
   reference: https://vanhungtran.github.io/cliomicplot/reference
   article: https://vanhungtran.github.io/cliomicplot/articles
