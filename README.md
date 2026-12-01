@@ -10,21 +10,97 @@
   <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276DC3?logo=r&logoColor=white" alt="R version"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
   <a href="https://ggplot2.tidyverse.org/"><img src="https://img.shields.io/badge/Built%20on-ggplot2-2171B5?logo=r" alt="Built on ggplot2"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/Plot%20Types-65+-20854E" alt="Plot Types"/></a>
+  <a href="#"><img src="https://img.shields.io/badge/Plot%20Types-70+-20854E" alt="Plot Types"/></a>
   <a href="#"><img src="https://img.shields.io/badge/Palettes-55+-E18727" alt="Palettes"/></a>
   <a href="#"><img src="https://img.shields.io/badge/Themes-15-7E6148" alt="Themes"/></a>
-  <img src="https://img.shields.io/badge/Version-0.1.6-3C5488" alt="Version 0.1.6"/>
+  <img src="https://img.shields.io/badge/Version-0.1.9-3C5488" alt="Version 0.1.9"/>
   <a href="https://vanhungtran.github.io/cliomicplot_book/"><img src="https://img.shields.io/badge/Handbook-Online_Book-002060.svg" alt="Online Handbook"/></a>
 </p>
 <!-- badges: end -->
 
+One-line formula grammar (`y ~ x | group`) for publication-grade clinical trial, single-cell, microbiome, proteomics, and systems biology figures in R. Built on `ggplot2` with Nature, Science, Cell, NEJM, and Lancet presets, built-in hypothesis testing, and automated SciFig QA checks.
+
+Read the full 25-chapter online handbook: **[Clinical and Omics Data Visualization in R with cliomicplot](https://vanhungtran.github.io/cliomicplot_book/)**
+
 ---
 
-## Online Handbook
+## Publication Figure Showcase
 
-For an in-depth, chapter-by-chapter guide covering clinical trials, oncology response tracking, high-throughput omics, and coupled multi-network architectures (modeled after *circlize_book*), read the online book:
+Click any figure to open the high-resolution interactive zoom lightbox. Every plot below is reproduced directly from R code in the package vignettes and online handbook.
 
-👉 **[Clinical and Omics Data Visualization in R with cliomicplot](https://vanhungtran.github.io/cliomicplot_book/)**
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Microbiome Alpha Diversity Meta-Analysis (5,217 Gut Samples, 15 Cohorts)</p>
+<span class="cli-hero-badge">Microbiome &amp; Biostatistics</span>
+</div>
+<img src="man/figures/hero_alpha_synthesis.png" alt="Microbiome Alpha Diversity Meta-Analysis Synthesis Panel"/>
+<p class="cli-hero-caption">2×2 publication composite combining <code>type_pca_biplot()</code> (18 diversity indices collapsing to 83.1% variance), ASV–singleton OLS invariance, <code>type_cld_violin()</code> (Kruskal-Wallis + Dunn BH-FDR CLD pill badges across 16S primer regions), and a 68-study literature survey. <a href="articles/microbiome-alpha-diversity.html">View full vignette →</a></p>
+</div>
+
+<div class="cli-hero-grid">
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Multi-Arm Trial Trajectory with 95% CIs</p>
+<span class="cli-hero-badge">Clinical Trials</span>
+</div>
+<img src="man/figures/hero_clinical_trajectory.png" alt="Multi-Arm Clinical Trial Trajectory with 95% CIs and Pairwise Testing"/>
+<p class="cli-hero-caption"><code>type_trajectory(stat.test = "t.test", stat.ci = TRUE, errorbar = "ci", show_ci = TRUE)</code> overlays patient spaghetti paths, 95% CI ribbons, Student's <em>t</em> crossbars, and visit-wise <em>P</em>-values with difference CIs. <a href="articles/oncology.html">Oncology vignette →</a></p>
+</div>
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">RECIST 1.1 Waterfall &amp; Swimmer Composite</p>
+<span class="cli-hero-badge">Oncology</span>
+</div>
+<img src="man/figures/hero_oncology_recist.png" alt="Phase II Oncology RECIST Waterfall and Swimmer Composite"/>
+<p class="cli-hero-caption">Best target-lesion percentage change (<code>type_waterfall()</code> with PR −30% / PD +20% thresholds) paired with patient-level response timelines and ongoing therapy indicators (<code>type_swimmer()</code>). <a href="articles/oncology.html">Oncology vignette →</a></p>
+</div>
+</div>
+
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Multi-Contrast Transcriptomics Differential Expression (NCBI GEO GSE121212)</p>
+<span class="cli-hero-badge">Bulk RNA-seq</span>
+</div>
+<img src="man/figures/hero_volcano_composite.png" alt="4-Panel Transcriptomics Volcano Composite"/>
+<p class="cli-hero-caption">Four-contrast Nature-style composite generated with <code>type_volcano()</code> comparing atopic dermatitis vs healthy skin, psoriasis vs healthy skin, head-to-head AD vs psoriasis, and longitudinal treatment normalization. <a href="articles/volcano-plot.html">Volcano vignette →</a></p>
+</div>
+
+<div class="cli-hero-grid">
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Coupled 4-Corner Environmental Network</p>
+<span class="cli-hero-badge">Systems Biology</span>
+</div>
+<img src="man/figures/hero_env_network.png" alt="Coupled 4-Corner Environmental and Microbiome Network"/>
+<p class="cli-hero-caption">Central modular microbiome co-occurrence network linked via Mantel and Spearman edges to four peripheral triangular correlation matrices (<code>cliplot_env_network()</code>). <a href="articles/coupled-networks.html">Coupled networks vignette →</a></p>
+</div>
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Clustered 18×18 Spearman Correlation Matrix</p>
+<span class="cli-hero-badge">Multi-Metric Omics</span>
+</div>
+<img src="man/figures/hero_alpha_corr.png" alt="Clustered 18x18 Spearman Correlation Matrix"/>
+<p class="cli-hero-caption">Ward.D2 hierarchically clustered correlation matrix (<code>type_correlation(cluster = TRUE, cluster_abs = TRUE)</code>) with automatic white/charcoal numeric text contrast. <a href="articles/microbiome-alpha-diversity.html">Alpha diversity vignette →</a></p>
+</div>
+</div>
+
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Single-Nucleus RNA-seq Atlas (35,151 Liver Nuclei, 9 Cell Types)</p>
+<span class="cli-hero-badge">Single-Cell Atlas</span>
+</div>
+<img src="man/figures/hero_snrna_atlas.png" alt="Single-Nucleus RNA-seq Multi-Panel Atlas"/>
+<p class="cli-hero-caption">Six-panel reproduction figure from GSE291616 pairing UMAP embeddings, canonical marker dot plots, treatment-group stratification, sample composition bars, barcode-rank curves, and QC filtration cascades. <a href="articles/reproduce-nature-metabolism-microplastics.html">Multi-omics reproduction vignette →</a></p>
+</div>
+
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Targeted Liver Lipidomics 5-Panel Remodeling &amp; Audit</p>
+<span class="cli-hero-badge">Lipidomics &amp; Reproducibility</span>
+</div>
+<img src="man/figures/hero_lipidomics.png" alt="Targeted Liver Lipidomics 5-Panel Composite"/>
+<p class="cli-hero-caption">Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond index (DBI) shifts, individual liver boxplots, species-level profiles, and a published-claim reproducibility audit (ST003776). <a href="articles/reproduce-nature-metabolism-microplastics.html">Multi-omics reproduction vignette →</a></p>
+</div>
 
 ---
 
@@ -419,6 +495,8 @@ Organized into 5 logical parts matching the online handbook [Clinical and Omics 
   - `vignette("case-study-cancer-immunotherapy")` — Immuno-oncology clinical trial endpoint reporting
   - `vignette("recreate-paper")` — Published paper reproduction: SLE X-chromosome dysregulation (Soares et al., *Biol Sex Differ* 2025)
   - `vignette("recreate-nature-communications-polyps")` — Published paper reproduction: Granzyme K+ CD8+ T cells in nasal polyps and cross-tissue chronic inflammation (Sun et al., *Nat Commun* 2024)
+  - `vignette("reproduce-nature-metabolism-microplastics")` — Published paper reproduction & audit: Nanoplastics-induced liver lipidomics, snRNA-seq, proteomics, and histology (*Nat Metab* 2026)
+  - `vignette("microbiome-alpha-diversity")` — Microbiome alpha diversity meta-analysis: 7-figure publication suite across 5,217 samples (`type_pca_biplot`, `type_cld_violin`, vertical Spearman `type_dendrogram`)
 
 ---
 
@@ -433,4 +511,4 @@ Organized into 5 logical parts matching the online handbook [Clinical and Omics 
 
 ## License
 
-MIT © 2026 Lucas VHH Tran
+MIT © 2026 Van Hung Huynh-Tran
