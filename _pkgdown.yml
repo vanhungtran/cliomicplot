@@ -134,11 +134,12 @@ reference:
 
 articles:
   - title: "Part I — Graphic Grammar and Design System"
-    desc: "Core grammar, layer composition, journal typography, trim sizing, and SciFig quality assurance."
+    desc: "Core grammar, layer composition, journal typography, trim sizing, SciFig quality assurance, and statistical distributions."
     contents:
       - cliomicplot
       - themes-palettes
       - journal-plots
+      - distributions-statistics
   - title: "Part II — Clinical Trials and Survival Analysis"
     desc: "Time-to-event milestones, multivariable forest plots, RECIST tumor waterfall, swimmer timelines, and MCID effect sizes."
     contents:

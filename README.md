@@ -482,6 +482,7 @@ Organized into 5 logical parts matching the online handbook [Clinical and Omics 
   - `vignette("cliomicplot")` — Core grammar, constructor functions, and layer composition
   - `vignette("themes-palettes")` — 13 journal themes and CVD-safe color palettes
   - `vignette("journal-plots")` — Journal trim sizing (`cli_journal_size`) and `cli_scifig_qa()` compliance gate
+  - `vignette("distributions-statistics")` — 14 distribution and statistical plot types (boxplots, violin anatomies, split/CLD violins, rainclouds, ridgelines, densities, histograms, Q-Q, beeswarm, jitter, 2D contours)
 - **Part II: Clinical Trials & Survival Analysis**:
   - `vignette("oncology")` — Kaplan-Meier milestones, Cox forest plots, RECIST waterfall, swimmer timelines, and MCID
 - **Part III: High-Dimensional Omics Visualizations**:
