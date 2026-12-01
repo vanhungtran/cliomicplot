@@ -58,6 +58,10 @@
 <span>  ns_color <span class="op">=</span> <span class="st">"#A8B0BA"</span>,</span>
 <span>  cutoff_region_alpha <span class="op">=</span> <span class="fl">0.045</span>,</span>
 <span>  show_threshold_labels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  color_concept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"preset"</span>, <span class="st">"volcano3d"</span>, <span class="st">"significance"</span><span class="op">)</span>,</span>
+<span>  label_top <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_counts <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  size_by_sig <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  force <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">42</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -112,6 +116,32 @@ to label all significant genes, or NULL for no labels.</p></dd>
 <dd><p>Add text labels for cutoff lines.</p></dd>
 
 
+<dt id="arg-color-concept">color_concept<a class="anchor" aria-label="anchor" href="#arg-color-concept"></a></dt>
+<dd><p>Color mapping strategy: <code>"preset"</code> (default,
+resolves journal palette Up/Down colors), <code>"volcano3d"</code> (uses the
+high-contrast <span class="pkg">volcano3D</span> RGB-CMY scheme with <code>grey60</code>
+non-significant background), or <code>"significance"</code> (continuous
+diverging gradient scaled by signed \(-\log_{10} P\)).</p></dd>
+
+
+<dt id="arg-label-top">label_top<a class="anchor" aria-label="anchor" href="#arg-label-top"></a></dt>
+<dd><p>Optional integer. When <code>label_genes = NULL</code> and
+<code>label_top</code> is set (e.g. <code>label_top = 6</code>), automatically labels
+the top <code>label_top</code> up-regulated and top <code>label_top</code>
+down-regulated features ranked by \(-\log_{10}(P) \times |\log_2\text{FC}|\).</p></dd>
+
+
+<dt id="arg-show-counts">show_counts<a class="anchor" aria-label="anchor" href="#arg-show-counts"></a></dt>
+<dd><p>Logical; if <code>TRUE</code>, annotates the upper-right and
+upper-left corners with <code>Up: n</code> and <code>Down: n</code> counts (default
+<code>FALSE</code>).</p></dd>
+
+
+<dt id="arg-size-by-sig">size_by_sig<a class="anchor" aria-label="anchor" href="#arg-size-by-sig"></a></dt>
+<dd><p>Logical; if <code>TRUE</code>, gently scales point size by
+\(-\log_{10}(P)\) for significant features (default <code>FALSE</code>).</p></dd>
+
+
 <dt id="arg-force">force<a class="anchor" aria-label="anchor" href="#arg-force"></a></dt>
 <dd><p>Force of repulsion between labels in ggrepel (default 2).</p></dd>
 
@@ -132,7 +162,10 @@ significance on the y-axis. Supply the formula as
 <code>-log10(PValue) ~ logFC</code> (i.e. <code>y ~ x</code> with the significance
 term on the left). Row names of <code>data</code> are used as gene labels.
 Use an FDR-adjusted p-value column (e.g. <code>padj</code>) for the y term when
-available, so the significance threshold reflects multiple-testing control.</p>
+available, so the significance threshold reflects multiple-testing control.
+For three-group comparisons inspired by <span class="pkg">volcano3D</span> (Goldmann &amp; Lewis,
+<em>Cell Reports</em> 2019), see <code><a href="cli_calc_polar.html">cli_calc_polar</a></code>,
+<code><a href="type_volcano_polar.html">type_volcano_polar</a></code>, and <code><a href="cliplot_volcano3d.html">cliplot_volcano3d</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -141,9 +174,10 @@ available, so the significance threshold reflects multiple-testing control.</p>
 <span class="r-in"><span><span class="co"># Basic volcano plot (y ~ x: significance ~ fold-change)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="cliplot.html">cliplot</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">padj</span><span class="op">)</span> <span class="op">~</span> <span class="va">logFC</span>, data <span class="op">=</span> <span class="va">deg_results</span>, type <span class="op">=</span> <span class="st">"volcano"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># With gene labels</span></span></span>
+<span class="r-in"><span><span class="co"># volcano3D color concept with automatic top-gene labels and counts</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="cliplot.html">cliplot</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">padj</span><span class="op">)</span> <span class="op">~</span> <span class="va">logFC</span>, data <span class="op">=</span> <span class="va">deg_results</span>,</span></span>
-<span class="r-in"><span>        type <span class="op">=</span> <span class="fu">type_volcano</span><span class="op">(</span>label_genes <span class="op">=</span> <span class="st">"significant"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>        type <span class="op">=</span> <span class="fu">type_volcano</span><span class="op">(</span>color_concept <span class="op">=</span> <span class="st">"volcano3d"</span>,</span></span>
+<span class="r-in"><span>                            label_top <span class="op">=</span> <span class="fl">5</span>, show_counts <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Custom cutoffs</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="cliplot.html">cliplot</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">padj</span><span class="op">)</span> <span class="op">~</span> <span class="va">logFC</span>, data <span class="op">=</span> <span class="va">deg_results</span>,</span></span>

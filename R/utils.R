@@ -147,9 +147,11 @@ parse_cli_formula = function(formula, data, env = parent.frame()) {
   heatmap_prgn   = c("#40004B", "#762A83", "#9970AB", "#C2A5CF", "#E7D4E8",
                      "#F7F7F7", "#D9F0D3", "#A6DBA0", "#5AAE61", "#1B7837", "#00441B"),
 
-  # Volcano plot palette
+  # Volcano plot palettes
   volcano = c("#4575B4", "#74ADD1", "#ABD9E9", "#E0F3F8", "#FFFFBF",
               "#FEE090", "#FDAE61", "#F46D43", "#D73027", "#A50026"),
+  volcano3d = c("#E41A1C", "#EEAD0E", "#00CD00", "#00CED1", "#1E90FF",
+                "#9B30FF", "#999999"),
 
   # --- Pastel / Soft palettes (good for presentations) ---
   pastel = c("#66C2A5", "#FC8D62", "#8DA0CB", "#E78AC3", "#A6D854",

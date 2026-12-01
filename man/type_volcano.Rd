@@ -16,6 +16,10 @@ type_volcano(
   ns_color = "#A8B0BA",
   cutoff_region_alpha = 0.045,
   show_threshold_labels = TRUE,
+  color_concept = c("preset", "volcano3d", "significance"),
+  label_top = NULL,
+  show_counts = FALSE,
+  size_by_sig = FALSE,
   force = 2,
   seed = 42
 )
@@ -44,6 +48,24 @@ to label all significant genes, or NULL for no labels.}
 
 \item{show_threshold_labels}{Add text labels for cutoff lines.}
 
+\item{color_concept}{Color mapping strategy: \code{"preset"} (default,
+resolves journal palette Up/Down colors), \code{"volcano3d"} (uses the
+high-contrast \pkg{volcano3D} RGB-CMY scheme with \code{grey60}
+non-significant background), or \code{"significance"} (continuous
+diverging gradient scaled by signed \eqn{-\log_{10} P}).}
+
+\item{label_top}{Optional integer. When \code{label_genes = NULL} and
+\code{label_top} is set (e.g. \code{label_top = 6}), automatically labels
+the top \code{label_top} up-regulated and top \code{label_top}
+down-regulated features ranked by \eqn{-\log_{10}(P) \times |\log_2\text{FC}|}.}
+
+\item{show_counts}{Logical; if \code{TRUE}, annotates the upper-right and
+upper-left corners with \code{Up: n} and \code{Down: n} counts (default
+\code{FALSE}).}
+
+\item{size_by_sig}{Logical; if \code{TRUE}, gently scales point size by
+\eqn{-\log_{10}(P)} for significant features (default \code{FALSE}).}
+
 \item{force}{Force of repulsion between labels in ggrepel (default 2).}
 
 \item{seed}{Random seed for reproducible ggrepel layout (default 42).}
@@ -64,15 +86,19 @@ significance on the y-axis. Supply the formula as
 term on the left). Row names of \code{data} are used as gene labels.
 Use an FDR-adjusted p-value column (e.g. \code{padj}) for the y term when
 available, so the significance threshold reflects multiple-testing control.
+For three-group comparisons inspired by \pkg{volcano3D} (Goldmann & Lewis,
+\emph{Cell Reports} 2019), see \code{\link{cli_calc_polar}},
+\code{\link{type_volcano_polar}}, and \code{\link{cliplot_volcano3d}}.
 }
 \examples{
 \dontrun{
 # Basic volcano plot (y ~ x: significance ~ fold-change)
 cliplot(-log10(padj) ~ logFC, data = deg_results, type = "volcano")
 
-# With gene labels
+# volcano3D color concept with automatic top-gene labels and counts
 cliplot(-log10(padj) ~ logFC, data = deg_results,
-        type = type_volcano(label_genes = "significant"))
+        type = type_volcano(color_concept = "volcano3d",
+                            label_top = 5, show_counts = TRUE))
 
 # Custom cutoffs
 cliplot(-log10(padj) ~ logFC, data = deg_results,

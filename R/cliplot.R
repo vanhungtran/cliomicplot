@@ -255,7 +255,7 @@ cliplot.default = function(
     }
 
     # ---- Apply color palette ----
-    types_with_custom_scales <- c("module_compare", "cross_network", "module_overlap", "heatmap", "bubble_heatmap", "correlation", "sharing_heatmap", "bubble_matrix", "env_network", "pca_biplot", "biplot", "cld_violin", "violin_cld", "dendrogram")
+    types_with_custom_scales <- c("module_compare", "cross_network", "module_overlap", "heatmap", "bubble_heatmap", "correlation", "sharing_heatmap", "bubble_matrix", "env_network", "pca_biplot", "biplot", "cld_violin", "violin_cld", "dendrogram", "volcano_polar", "polar_volcano", "volcano3d")
     if (!is.null(settings$by) && !(settings$type_name %in% types_with_custom_scales)) {
       p = apply_palette(p, settings)
     }
@@ -280,6 +280,16 @@ cliplot.default = function(
 
     # ---- Apply theme ----
     p = p + resolve_theme(settings$theme)
+
+    if (settings$type_name %in% c("volcano_polar", "polar_volcano", "volcano3d")) {
+      p = p + ggplot2::theme(
+        axis.title = ggplot2::element_blank(),
+        axis.text  = ggplot2::element_blank(),
+        axis.ticks = ggplot2::element_blank(),
+        axis.line  = ggplot2::element_blank(),
+        panel.grid = ggplot2::element_blank()
+      )
+    }
 
     # ---- Apply legend position ----
     leg_pos = settings$legend %||% "right"
@@ -603,6 +613,9 @@ resolve_type = function(type) {
     cld_violin  = type_cld_violin,
     violin_cld  = type_cld_violin,
     volcano     = type_volcano,
+    volcano_polar = type_volcano_polar,
+    polar_volcano = type_volcano_polar,
+    volcano3d   = type_volcano_polar,
     forest      = type_forest,
     km          = type_km,
     waterfall   = type_waterfall,
