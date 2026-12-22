@@ -348,8 +348,8 @@ New ecological co-occurrence network architectures, keystone topological role cl
 |:---:|:---:|:---:|
 | **Lines** | **Bubble** | **Dumbbell** |
 | [![Lines](man/figures/lines.png)](man/figures/lines.png) | [![Bubble](man/figures/bubble.png)](man/figures/bubble.png) | [![Dumbbell](man/figures/dumbbell.png)](man/figures/dumbbell.png) |
-| **Lollipop** | | |
-| [![Lollipop](man/figures/lollipop.png)](man/figures/lollipop.png) | | |
+| **Lollipop** | **Pie-Scatter** | **PCA + Pie Callouts** |
+| [![Lollipop](man/figures/lollipop.png)](man/figures/lollipop.png) | [![Pie-Scatter](man/figures/pie_scatter.png)](man/figures/pie_scatter.png) | [![PCA Pie](man/figures/pca_pie.png)](man/figures/pca_pie.png) |
 
 ### Infographic & Pipeline
 
@@ -369,7 +369,7 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | **Parallel Coords** | **Waffle** | |
 | [![Parallel](man/figures/parallel.png)](man/figures/parallel.png) | [![Waffle](man/figures/waffle.png)](man/figures/waffle.png) | |
 
-Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`.
+Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`.
 
 ---
 
