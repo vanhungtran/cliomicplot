@@ -357,6 +357,8 @@ New ecological co-occurrence network architectures, keystone topological role cl
 |:---:|:---:|:---:|
 | **Clinical Trials Pipeline** | **Infographic Bar** | **Diamond Bubble Heatmap** |
 | [![Trials](man/figures/trials.png)](man/figures/trials.png) | [![Infobar](man/figures/infobar.png)](man/figures/infobar.png) | [![BubbleHeatmap](man/figures/bubble_heatmap.png)](man/figures/bubble_heatmap.png) |
+| **Radial Bubble Tree** | **Intervention Heatmap** | |
+| [![RadialBubble](man/figures/radial_bubble.png)](man/figures/radial_bubble.png) | [![InterventionHeatmap](man/figures/intervention_heatmap.png)](man/figures/intervention_heatmap.png) | |
 
 ### R Graph Gallery Favorites
 
@@ -369,7 +371,7 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | **Parallel Coords** | **Waffle** | |
 | [![Parallel](man/figures/parallel.png)](man/figures/parallel.png) | [![Waffle](man/figures/waffle.png)](man/figures/waffle.png) | |
 
-Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`.
+Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`, `radial_bubble`, `intervention_heatmap`.
 
 ---
 
