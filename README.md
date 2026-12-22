@@ -339,21 +339,17 @@ New ecological co-occurrence network architectures, keystone topological role cl
 
 | | | |
 |:---:|:---:|:---:|
-| **Boxplot** | **Violin** | **Ridge** |
-| [![boxplot](man/figures/boxplot.png)](man/figures/boxplot.png) | [![violin](man/figures/violin.png)](man/figures/violin.png) | [![Ridge](man/figures/ridge.png)](man/figures/ridge.png) |
-| **Density** | **Histogram** | **Q-Q Plot** |
-| [![Density](man/figures/density.png)](man/figures/density.png) | [![Histogram](man/figures/histogram.png)](man/figures/histogram.png) | [![QQ](man/figures/qq.png)](man/figures/qq.png) |
-| **Beeswarm** | **Raincloud** | **Jitter** |
-| [![Beeswarm](man/figures/beeswarm.png)](man/figures/beeswarm.png) | [![Raincloud](man/figures/raincloud.png)](man/figures/raincloud.png) | [![Jitter](man/figures/jitter.png)](man/figures/jitter.png) |
+| **Violin** | **Ridge** | **Beeswarm** |
+| [![violin](man/figures/violin.png)](man/figures/violin.png) | [![Ridge](man/figures/ridge.png)](man/figures/ridge.png) | [![Beeswarm](man/figures/beeswarm.png)](man/figures/beeswarm.png) |
 
 ### Trend & Comparison
 
 | | | |
 |:---:|:---:|:---:|
-| **Scatter** | **Lines** | **LM / LOESS** |
-| [![scatter](man/figures/scatter.png)](man/figures/scatter.png) | [![Lines](man/figures/lines.png)](man/figures/lines.png) | [![LM](man/figures/lm.png)](man/figures/lm.png) |
-| **Bubble** | **Dumbbell** | **Lollipop** |
-| [![Bubble](man/figures/bubble.png)](man/figures/bubble.png) | [![Dumbbell](man/figures/dumbbell.png)](man/figures/dumbbell.png) | [![Lollipop](man/figures/lollipop.png)](man/figures/lollipop.png) |
+| **Lines** | **Bubble** | **Dumbbell** |
+| [![Lines](man/figures/lines.png)](man/figures/lines.png) | [![Bubble](man/figures/bubble.png)](man/figures/bubble.png) | [![Dumbbell](man/figures/dumbbell.png)](man/figures/dumbbell.png) |
+| **Lollipop** | | |
+| [![Lollipop](man/figures/lollipop.png)](man/figures/lollipop.png) | | |
 
 ### Infographic & Pipeline
 
@@ -370,8 +366,8 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | [![Chord](man/figures/chord.png)](man/figures/chord.png) | [![Treemap](man/figures/treemap.png)](man/figures/treemap.png) | [![Dendrogram](man/figures/dendrogram.png)](man/figures/dendrogram.png) |
 | **Circular Bar** | **Connected Scatter** | **2D Density** |
 | [![Circbar](man/figures/circular_bar.png)](man/figures/circular_bar.png) | [![Connected](man/figures/connected.png)](man/figures/connected.png) | [![2D Density](man/figures/density2d.png)](man/figures/density2d.png) |
-| **Parallel Coords** | **Spineplot** | **Waffle** |
-| [![Parallel](man/figures/parallel.png)](man/figures/parallel.png) | [![Spineplot](man/figures/spineplot.png)](man/figures/spineplot.png) | [![Waffle](man/figures/waffle.png)](man/figures/waffle.png) |
+| **Parallel Coords** | **Waffle** | |
+| [![Parallel](man/figures/parallel.png)](man/figures/parallel.png) | [![Waffle](man/figures/waffle.png)](man/figures/waffle.png) | |
 
 Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`.
 
