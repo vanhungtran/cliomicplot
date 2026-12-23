@@ -187,6 +187,7 @@ cliomicplot uses `y ~ x | group` — the same convention you already know.
 | `~ x \| group` | One-sided distributional plot |
 | `Surv(time, status) ~ group` | Kaplan-Meier survival |
 | `status ~ time \| group` | Competing-risks Aalen-Johansen CIF & Gray's test |
+| `size ~ time \| clone` | Nested Muller/fishplot clonal evolution (`type = "fishplot"`) |
 | `HR ~ Variable \| Subgroup` | Forest plot |
 
 **All arguments in one call:**
@@ -254,6 +255,15 @@ cliplot(Duration ~ Patient, data = imtrial,
 </div>
 <img src="man/figures/competing_risks.png" alt="Competing Risks Cumulative Incidence with Gray's Test and Risk Table"/>
 <p class="cli-hero-caption"><code>cliplot(status ~ time | arm, data = generate_demo_competing_risks(), type = type_competing_risks(milestones = c(12, 24)))</code> estimates cause-specific Aalen-Johansen CIFs with 95% confidence ribbons, Gray's test <em>p</em>-values, landmark milestones, and an aligned numbers-at-risk table. <a href="https://vanhungtran.github.io/cliomicplot_book/03-survival-analysis.html">Survival chapter →</a></p>
+</div>
+
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Tumor Clonal Evolution, Phylogenetic Trees &amp; VAF Spectra</p>
+<span class="cli-hero-badge">Cancer Genomics</span>
+</div>
+<img src="man/figures/clonal_evolution.png" alt="5-Panel Tumor Clonal Evolution Composite"/>
+<p class="cli-hero-caption">Five-panel Nature-style composite pairing nested Muller/fishplot trajectories (<code>type_fishplot()</code>), high-plasticity gene expression heatmap, clonal phylogenetic trees (<code>type_phylo_tree()</code>), and VAF histograms from <code>generate_demo_clonal_evolution()</code>. <a href="https://vanhungtran.github.io/cliomicplot_book/09-genomics-and-mgwas.html">Genomics chapter →</a></p>
 </div>
 
 ### Clinical Trials & Cohort Studies (Journal Archetypes)
