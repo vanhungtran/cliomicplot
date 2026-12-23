@@ -359,6 +359,8 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | [![Trials](man/figures/trials.png)](man/figures/trials.png) | [![Infobar](man/figures/infobar.png)](man/figures/infobar.png) | [![BubbleHeatmap](man/figures/bubble_heatmap.png)](man/figures/bubble_heatmap.png) |
 | **Radial Bubble Tree** | **Intervention Heatmap** | **Longitudinal Event Matrix** |
 | [![RadialBubble](man/figures/radial_bubble.png)](man/figures/radial_bubble.png) | [![InterventionHeatmap](man/figures/intervention_heatmap.png)](man/figures/intervention_heatmap.png) | [![EventMatrix](man/figures/event_matrix.png)](man/figures/event_matrix.png) |
+| **Clade-Collapsed Tree** | **Edge-Bundling Network** | **Clinical Sankey Flow** |
+| [![CladeTree](man/figures/clade_tree.png)](man/figures/clade_tree.png) | [![EdgeBundling](man/figures/edge_bundling.png)](man/figures/edge_bundling.png) | [![Sankey](man/figures/sankey.png)](man/figures/sankey.png) |
 
 ### R Graph Gallery Favorites
 
@@ -371,7 +373,7 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | **Parallel Coords** | **Waffle** | |
 | [![Parallel](man/figures/parallel.png)](man/figures/parallel.png) | [![Waffle](man/figures/waffle.png)](man/figures/waffle.png) | |
 
-Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`, `radial_bubble`, `intervention_heatmap`, `event_matrix`.
+Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`, `radial_bubble`, `intervention_heatmap`, `event_matrix`, `clade_tree`, `edge_bundling`, `sankey`.
 
 ---
 
