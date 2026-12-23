@@ -69,7 +69,7 @@
 
 <!-- badges: end -->
 <p>One-line formula grammar (<code>y ~ x | group</code>) for publication-grade clinical trial, single-cell, microbiome, proteomics, and systems biology figures in R. Built on <code>ggplot2</code> with Nature, Science, Cell, NEJM, and Lancet presets, built-in hypothesis testing, and automated SciFig QA checks.</p>
-<p>Read the full 25-chapter online handbook: <strong><a href="https://vanhungtran.github.io/cliomicplot_book/">Clinical and Omics Data Visualization in R with cliomicplot</a></strong></p>
+<p>Read the full 27-chapter online handbook: <strong><a href="https://vanhungtran.github.io/cliomicplot_book/">Clinical and Omics Data Visualization in R with cliomicplot</a></strong></p>
 <hr>
 <div class="section level2">
 <h2 id="publication-figure-showcase">Publication Figure Showcase<a class="anchor" aria-label="anchor" href="#publication-figure-showcase"></a>
@@ -290,6 +290,10 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 </h2>
 <p>cliomicplot uses <code>y ~ x | group</code> — the same convention you already know.</p>
 <table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <thead><tr>
 <th>Formula</th>
 <th>What it does</th>
@@ -310,6 +314,10 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 <tr>
 <td><code>Surv(time, status) ~ group</code></td>
 <td>Kaplan-Meier survival</td>
+</tr>
+<tr>
+<td><code>status ~ time \| group</code></td>
+<td>Competing-risks Aalen-Johansen CIF &amp; Gray’s test</td>
 </tr>
 <tr>
 <td><code>HR ~ Variable \| Subgroup</code></td>
@@ -436,6 +444,17 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 </tr>
 </tbody>
 </table>
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">
+Competing Risks Cumulative Incidence (Aalen-Johansen CIF &amp; Gray’s Test)
+</p>
+<p><span class="cli-hero-badge">Survival &amp; Competing Risks</span></p>
+</div>
+<img src="reference/figures/competing_risks.png" alt="Competing Risks Cumulative Incidence with Gray's Test and Risk Table"><p class="cli-hero-caption">
+<code>cliplot(status ~ time | arm, data = generate_demo_competing_risks(), type = type_competing_risks(milestones = c(12, 24)))</code> estimates cause-specific Aalen-Johansen CIFs with 95% confidence ribbons, Gray’s test <em>p</em>-values, landmark milestones, and an aligned numbers-at-risk table. <a href="https://vanhungtran.github.io/cliomicplot_book/03-survival-analysis.html">Survival chapter →</a>
+</p>
+</div>
 </div>
 <div class="section level3">
 <h3 id="clinical-trials--cohort-studies-journal-archetypes">Clinical Trials &amp; Cohort Studies (Journal Archetypes)<a class="anchor" aria-label="anchor" href="#clinical-trials--cohort-studies-journal-archetypes"></a>
@@ -634,34 +653,14 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 </colgroup>
 <tbody>
 <tr>
-<td align="center"><strong>Boxplot</strong></td>
 <td align="center"><strong>Violin</strong></td>
 <td align="center"><strong>Ridge</strong></td>
+<td align="center"><strong>Beeswarm</strong></td>
 </tr>
 <tr>
-<td align="center"><a href="man/figures/boxplot.png"><img src="reference/figures/boxplot.png" alt="boxplot"></a></td>
 <td align="center"><a href="man/figures/violin.png"><img src="reference/figures/violin.png" alt="violin"></a></td>
 <td align="center"><a href="man/figures/ridge.png"><img src="reference/figures/ridge.png" alt="Ridge"></a></td>
-</tr>
-<tr>
-<td align="center"><strong>Density</strong></td>
-<td align="center"><strong>Histogram</strong></td>
-<td align="center"><strong>Q-Q Plot</strong></td>
-</tr>
-<tr>
-<td align="center"><a href="man/figures/density.png"><img src="reference/figures/density.png" alt="Density"></a></td>
-<td align="center"><a href="man/figures/histogram.png"><img src="reference/figures/histogram.png" alt="Histogram"></a></td>
-<td align="center"><a href="man/figures/qq.png"><img src="reference/figures/qq.png" alt="QQ"></a></td>
-</tr>
-<tr>
-<td align="center"><strong>Beeswarm</strong></td>
-<td align="center"><strong>Raincloud</strong></td>
-<td align="center"><strong>Jitter</strong></td>
-</tr>
-<tr>
 <td align="center"><a href="man/figures/beeswarm.png"><img src="reference/figures/beeswarm.png" alt="Beeswarm"></a></td>
-<td align="center"><a href="man/figures/raincloud.png"><img src="reference/figures/raincloud.png" alt="Raincloud"></a></td>
-<td align="center"><a href="man/figures/jitter.png"><img src="reference/figures/jitter.png" alt="Jitter"></a></td>
 </tr>
 </tbody>
 </table>
@@ -677,24 +676,24 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 </colgroup>
 <tbody>
 <tr>
-<td align="center"><strong>Scatter</strong></td>
 <td align="center"><strong>Lines</strong></td>
-<td align="center"><strong>LM / LOESS</strong></td>
-</tr>
-<tr>
-<td align="center"><a href="man/figures/scatter.png"><img src="reference/figures/scatter.png" alt="scatter"></a></td>
-<td align="center"><a href="man/figures/lines.png"><img src="reference/figures/lines.png" alt="Lines"></a></td>
-<td align="center"><a href="man/figures/lm.png"><img src="reference/figures/lm.png" alt="LM"></a></td>
-</tr>
-<tr>
 <td align="center"><strong>Bubble</strong></td>
 <td align="center"><strong>Dumbbell</strong></td>
-<td align="center"><strong>Lollipop</strong></td>
 </tr>
 <tr>
+<td align="center"><a href="man/figures/lines.png"><img src="reference/figures/lines.png" alt="Lines"></a></td>
 <td align="center"><a href="man/figures/bubble.png"><img src="reference/figures/bubble.png" alt="Bubble"></a></td>
 <td align="center"><a href="man/figures/dumbbell.png"><img src="reference/figures/dumbbell.png" alt="Dumbbell"></a></td>
+</tr>
+<tr>
+<td align="center"><strong>Lollipop</strong></td>
+<td align="center"><strong>Pie-Scatter</strong></td>
+<td align="center"><strong>PCA + Pie Callouts</strong></td>
+</tr>
+<tr>
 <td align="center"><a href="man/figures/lollipop.png"><img src="reference/figures/lollipop.png" alt="Lollipop"></a></td>
+<td align="center"><a href="man/figures/pie_scatter.png"><img src="reference/figures/pie_scatter.png" alt="Pie-Scatter"></a></td>
+<td align="center"><a href="man/figures/pca_pie.png"><img src="reference/figures/pca_pie.png" alt="PCA Pie"></a></td>
 </tr>
 </tbody>
 </table>
@@ -718,6 +717,26 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 <td align="center"><a href="man/figures/trials.png"><img src="reference/figures/trials.png" alt="Trials"></a></td>
 <td align="center"><a href="man/figures/infobar.png"><img src="reference/figures/infobar.png" alt="Infobar"></a></td>
 <td align="center"><a href="man/figures/bubble_heatmap.png"><img src="reference/figures/bubble_heatmap.png" alt="BubbleHeatmap"></a></td>
+</tr>
+<tr>
+<td align="center"><strong>Radial Bubble Tree</strong></td>
+<td align="center"><strong>Intervention Heatmap</strong></td>
+<td align="center"><strong>Longitudinal Event Matrix</strong></td>
+</tr>
+<tr>
+<td align="center"><a href="man/figures/radial_bubble.png"><img src="reference/figures/radial_bubble.png" alt="RadialBubble"></a></td>
+<td align="center"><a href="man/figures/intervention_heatmap.png"><img src="reference/figures/intervention_heatmap.png" alt="InterventionHeatmap"></a></td>
+<td align="center"><a href="man/figures/event_matrix.png"><img src="reference/figures/event_matrix.png" alt="EventMatrix"></a></td>
+</tr>
+<tr>
+<td align="center"><strong>Clade-Collapsed Tree</strong></td>
+<td align="center"><strong>Edge-Bundling Network</strong></td>
+<td align="center"><strong>Clinical Sankey Flow</strong></td>
+</tr>
+<tr>
+<td align="center"><a href="man/figures/clade_tree.png"><img src="reference/figures/clade_tree.png" alt="CladeTree"></a></td>
+<td align="center"><a href="man/figures/edge_bundling.png"><img src="reference/figures/edge_bundling.png" alt="EdgeBundling"></a></td>
+<td align="center"><a href="man/figures/sankey.png"><img src="reference/figures/sankey.png" alt="Sankey"></a></td>
 </tr>
 </tbody>
 </table>
@@ -754,17 +773,17 @@ Five-panel composite integrating 19 lipid class log2 fold-changes, double-bond i
 </tr>
 <tr>
 <td align="center"><strong>Parallel Coords</strong></td>
-<td align="center"><strong>Spineplot</strong></td>
 <td align="center"><strong>Waffle</strong></td>
+<td align="center"></td>
 </tr>
 <tr>
 <td align="center"><a href="man/figures/parallel.png"><img src="reference/figures/parallel.png" alt="Parallel"></a></td>
-<td align="center"><a href="man/figures/spineplot.png"><img src="reference/figures/spineplot.png" alt="Spineplot"></a></td>
 <td align="center"><a href="man/figures/waffle.png"><img src="reference/figures/waffle.png" alt="Waffle"></a></td>
+<td align="center"></td>
 </tr>
 </tbody>
 </table>
-<p>Full list: <code>points</code>, <code>jitter</code>, <code>barplot</code>, <code>lines</code>, <code>histogram</code>, <code>density</code>, <code>errorbar</code>, <code>ribbon</code>, <code>boxplot</code>, <code>violin</code>, <code>ridge</code>, <code>volcano</code>, <code>forest</code>, <code>km</code>, <code>waterfall</code>, <code>swimmer</code>, <code>heatmap</code>, <code>pca</code>, <code>ma</code>, <code>correlation</code>, <code>text</code>, <code>bubble</code>, <code>bubble_heatmap</code>, <code>lm</code>, <code>loess</code>, <code>spineplot</code>, <code>rug</code>, <code>abline</code>, <code>qq</code>, <code>raincloud</code>, <code>dumbbell</code>, <code>lollipop</code>, <code>beeswarm</code>, <code>radar</code>, <code>alluvial</code>, <code>waffle</code>, <code>chord</code>, <code>treemap</code>, <code>streamgraph</code>, <code>connected</code>, <code>circular_bar</code>, <code>density2d</code>, <code>parallel</code>, <code>dendrogram</code>, <code>trials</code>, <code>infobar</code>, <code>rankabundance</code>, <code>pattern</code>, <code>deg_compare</code>, <code>roc</code>, <code>gsea</code>, <code>upset</code>, <code>venn</code>, <code>slope</code>, <code>confusion</code>, <code>donut</code>, <code>manhattan</code>, <code>bubble_matrix</code>, <code>sharing_heatmap</code>, <code>module_compare</code>, <code>cross_network</code>, <code>module_trait</code>, <code>module_env</code>, <code>zipi</code>, <code>mantel_triangle</code>, <code>polygon_network</code>, <code>bipartite</code>, <code>edge_dynamics</code>.</p>
+<p>Full list: <code>points</code>, <code>jitter</code>, <code>barplot</code>, <code>lines</code>, <code>histogram</code>, <code>density</code>, <code>errorbar</code>, <code>ribbon</code>, <code>boxplot</code>, <code>violin</code>, <code>ridge</code>, <code>volcano</code>, <code>forest</code>, <code>km</code>, <code>waterfall</code>, <code>swimmer</code>, <code>heatmap</code>, <code>pca</code>, <code>ma</code>, <code>correlation</code>, <code>text</code>, <code>bubble</code>, <code>bubble_heatmap</code>, <code>lm</code>, <code>loess</code>, <code>spineplot</code>, <code>rug</code>, <code>abline</code>, <code>qq</code>, <code>raincloud</code>, <code>dumbbell</code>, <code>lollipop</code>, <code>beeswarm</code>, <code>radar</code>, <code>alluvial</code>, <code>waffle</code>, <code>chord</code>, <code>treemap</code>, <code>streamgraph</code>, <code>connected</code>, <code>circular_bar</code>, <code>density2d</code>, <code>parallel</code>, <code>dendrogram</code>, <code>trials</code>, <code>infobar</code>, <code>rankabundance</code>, <code>pattern</code>, <code>deg_compare</code>, <code>roc</code>, <code>gsea</code>, <code>upset</code>, <code>venn</code>, <code>slope</code>, <code>confusion</code>, <code>donut</code>, <code>manhattan</code>, <code>bubble_matrix</code>, <code>sharing_heatmap</code>, <code>module_compare</code>, <code>cross_network</code>, <code>module_trait</code>, <code>module_env</code>, <code>zipi</code>, <code>mantel_triangle</code>, <code>polygon_network</code>, <code>bipartite</code>, <code>edge_dynamics</code>, <code>pie_scatter</code>, <code>pca_pie</code>, <code>radial_bubble</code>, <code>intervention_heatmap</code>, <code>event_matrix</code>, <code>clade_tree</code>, <code>edge_bundling</code>, <code>sankey</code>.</p>
 <hr>
 </div>
 </div>

@@ -20,7 +20,7 @@
 
 One-line formula grammar (`y ~ x | group`) for publication-grade clinical trial, single-cell, microbiome, proteomics, and systems biology figures in R. Built on `ggplot2` with Nature, Science, Cell, NEJM, and Lancet presets, built-in hypothesis testing, and automated SciFig QA checks.
 
-Read the full 25-chapter online handbook: **[Clinical and Omics Data Visualization in R with cliomicplot](https://vanhungtran.github.io/cliomicplot_book/)**
+Read the full 27-chapter online handbook: **[Clinical and Omics Data Visualization in R with cliomicplot](https://vanhungtran.github.io/cliomicplot_book/)**
 
 ---
 
@@ -186,6 +186,7 @@ cliomicplot uses `y ~ x | group` — the same convention you already know.
 | `y ~ x \| group` | Grouped, auto-legend, auto-palette |
 | `~ x \| group` | One-sided distributional plot |
 | `Surv(time, status) ~ group` | Kaplan-Meier survival |
+| `status ~ time \| group` | Competing-risks Aalen-Johansen CIF & Gray's test |
 | `HR ~ Variable \| Subgroup` | Forest plot |
 
 **All arguments in one call:**
@@ -245,6 +246,15 @@ cliplot(Duration ~ Patient, data = imtrial,
 |:---:|:---:|:---:|:---:|
 | **Kaplan-Meier** | **Forest Plot** | **Waterfall** | **Swimmer** |
 | [![KM](man/figures/km.png)](man/figures/km.png) | [![Forest](man/figures/forest.png)](man/figures/forest.png) | [![Waterfall](man/figures/waterfall.png)](man/figures/waterfall.png) | [![Swimmer](man/figures/swimmer.png)](man/figures/swimmer.png) |
+
+<div class="cli-hero-card">
+<div class="cli-hero-header">
+<p class="cli-hero-title">Competing Risks Cumulative Incidence (Aalen-Johansen CIF &amp; Gray's Test)</p>
+<span class="cli-hero-badge">Survival &amp; Competing Risks</span>
+</div>
+<img src="man/figures/competing_risks.png" alt="Competing Risks Cumulative Incidence with Gray's Test and Risk Table"/>
+<p class="cli-hero-caption"><code>cliplot(status ~ time | arm, data = generate_demo_competing_risks(), type = type_competing_risks(milestones = c(12, 24)))</code> estimates cause-specific Aalen-Johansen CIFs with 95% confidence ribbons, Gray's test <em>p</em>-values, landmark milestones, and an aligned numbers-at-risk table. <a href="https://vanhungtran.github.io/cliomicplot_book/03-survival-analysis.html">Survival chapter →</a></p>
+</div>
 
 ### Clinical Trials & Cohort Studies (Journal Archetypes)
 
