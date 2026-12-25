@@ -757,6 +757,51 @@ Five-panel Nature-style composite pairing nested Muller/fishplot trajectories (<
 </table>
 </div>
 <div class="section level3">
+<h3 id="clinical-trial--crossover-reporting">Clinical Trial &amp; Crossover Reporting<a class="anchor" aria-label="anchor" href="#clinical-trial--crossover-reporting"></a>
+</h3>
+<p>End-to-end clinical trial figures via <code>generate_demo_clinical_trial()</code> and six dedicated types: cumulative response (<code>ecdf</code>), individual patient trajectories (<code>spaghetti</code>), stacked sub-scores (<code>stacked_bar</code>), multi-endpoint bars (<code>grouped_bar</code>), adverse event SOC bubbles (<code>ae_bubble</code>), and safety laboratory reference-range trajectories (<code>lab_shift</code>):</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<tbody>
+<tr>
+<td align="center"><strong>Clinical Trial 6-Panel Suite</strong></td>
+<td align="center"><strong>Biologics Contrast Palette (<code>"biologics"</code>)</strong></td>
+</tr>
+<tr>
+<td align="center"><a href="man/figures/clinical_trial_suite.png"><img src="reference/figures/clinical_trial_suite.png" alt="Clinical Trial Suite"></a></td>
+<td align="center"><a href="man/figures/biologics_palette_showcase.png"><img src="reference/figures/biologics_palette_showcase.png" alt="Biologics Palette"></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="multi-omics-prediction-causal-mediation--clonal-evolution">Multi-Omics Prediction, Causal Mediation &amp; Clonal Evolution<a class="anchor" aria-label="anchor" href="#multi-omics-prediction-causal-mediation--clonal-evolution"></a>
+</h3>
+<p>Integrated multi-omics biomarker discovery (<code>lefse</code>), causal mediation triangles (<code>mediation</code>), model calibration (<code>calibration</code>), decision curve analysis (<code>dca</code>), regression with bottom-anchored KDE (<code>obs_pred</code>, <code>importance</code>, <code>reg_kde</code>), and 5-mode tumor evolutionary fishplots (<code>fishplot</code> + <code>generate_demo_evolution_modes()</code>):</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<tbody>
+<tr>
+<td align="center"><strong>Multi-Omics &amp; ML Evaluation</strong></td>
+<td align="center"><strong>Regression, Importance &amp; KDE</strong></td>
+<td align="center"><strong>Tumor Evolution Modes</strong></td>
+</tr>
+<tr>
+<td align="center"><a href="man/figures/multiomics_prediction_suite.png"><img src="reference/figures/multiomics_prediction_suite.png" alt="MultiOmics Suite"></a></td>
+<td align="center"><a href="man/figures/reg_kde_4panel.png"><img src="reference/figures/reg_kde_4panel.png" alt="Reg KDE 4-Panel"></a></td>
+<td align="center"><a href="man/figures/evolution_modes.png"><img src="reference/figures/evolution_modes.png" alt="Evolution Modes"></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
 <h3 id="r-graph-gallery-favorites">R Graph Gallery Favorites<a class="anchor" aria-label="anchor" href="#r-graph-gallery-favorites"></a>
 </h3>
 <table class="table">
@@ -798,7 +843,7 @@ Five-panel Nature-style composite pairing nested Muller/fishplot trajectories (<
 </tr>
 </tbody>
 </table>
-<p>Full list: <code>points</code>, <code>jitter</code>, <code>barplot</code>, <code>lines</code>, <code>histogram</code>, <code>density</code>, <code>errorbar</code>, <code>ribbon</code>, <code>boxplot</code>, <code>violin</code>, <code>ridge</code>, <code>volcano</code>, <code>forest</code>, <code>km</code>, <code>waterfall</code>, <code>swimmer</code>, <code>heatmap</code>, <code>pca</code>, <code>ma</code>, <code>correlation</code>, <code>text</code>, <code>bubble</code>, <code>bubble_heatmap</code>, <code>lm</code>, <code>loess</code>, <code>spineplot</code>, <code>rug</code>, <code>abline</code>, <code>qq</code>, <code>raincloud</code>, <code>dumbbell</code>, <code>lollipop</code>, <code>beeswarm</code>, <code>radar</code>, <code>alluvial</code>, <code>waffle</code>, <code>chord</code>, <code>treemap</code>, <code>streamgraph</code>, <code>connected</code>, <code>circular_bar</code>, <code>density2d</code>, <code>parallel</code>, <code>dendrogram</code>, <code>trials</code>, <code>infobar</code>, <code>rankabundance</code>, <code>pattern</code>, <code>deg_compare</code>, <code>roc</code>, <code>gsea</code>, <code>upset</code>, <code>venn</code>, <code>slope</code>, <code>confusion</code>, <code>donut</code>, <code>manhattan</code>, <code>bubble_matrix</code>, <code>sharing_heatmap</code>, <code>module_compare</code>, <code>cross_network</code>, <code>module_trait</code>, <code>module_env</code>, <code>zipi</code>, <code>mantel_triangle</code>, <code>polygon_network</code>, <code>bipartite</code>, <code>edge_dynamics</code>, <code>pie_scatter</code>, <code>pca_pie</code>, <code>radial_bubble</code>, <code>intervention_heatmap</code>, <code>event_matrix</code>, <code>clade_tree</code>, <code>edge_bundling</code>, <code>sankey</code>.</p>
+<p>Full list: <code>points</code>, <code>jitter</code>, <code>barplot</code>, <code>lines</code>, <code>histogram</code>, <code>density</code>, <code>errorbar</code>, <code>ribbon</code>, <code>boxplot</code>, <code>violin</code>, <code>ridge</code>, <code>volcano</code>, <code>forest</code>, <code>km</code>, <code>competing_risks</code>, <code>waterfall</code>, <code>swimmer</code>, <code>heatmap</code>, <code>pca</code>, <code>ma</code>, <code>correlation</code>, <code>text</code>, <code>bubble</code>, <code>bubble_heatmap</code>, <code>lm</code>, <code>loess</code>, <code>spineplot</code>, <code>rug</code>, <code>abline</code>, <code>qq</code>, <code>raincloud</code>, <code>dumbbell</code>, <code>lollipop</code>, <code>beeswarm</code>, <code>radar</code>, <code>alluvial</code>, <code>waffle</code>, <code>chord</code>, <code>treemap</code>, <code>streamgraph</code>, <code>connected</code>, <code>circular_bar</code>, <code>density2d</code>, <code>parallel</code>, <code>dendrogram</code>, <code>trials</code>, <code>infobar</code>, <code>rankabundance</code>, <code>pattern</code>, <code>deg_compare</code>, <code>roc</code>, <code>obs_pred</code>, <code>importance</code>, <code>reg_kde</code>, <code>ecdf</code>, <code>spaghetti</code>, <code>ae_bubble</code>, <code>lab_shift</code>, <code>stacked_bar</code>, <code>grouped_bar</code>, <code>lefse</code>, <code>mediation</code>, <code>dca</code>, <code>calibration</code>, <code>fishplot</code>, <code>phylo_tree</code>, <code>gsea</code>, <code>upset</code>, <code>venn</code>, <code>slope</code>, <code>confusion</code>, <code>donut</code>, <code>manhattan</code>, <code>bubble_matrix</code>, <code>sharing_heatmap</code>, <code>module_compare</code>, <code>cross_network</code>, <code>module_trait</code>, <code>module_env</code>, <code>zipi</code>, <code>mantel_triangle</code>, <code>polygon_network</code>, <code>bipartite</code>, <code>edge_dynamics</code>, <code>pie_scatter</code>, <code>pca_pie</code>, <code>radial_bubble</code>, <code>intervention_heatmap</code>, <code>event_matrix</code>, <code>clade_tree</code>, <code>edge_bundling</code>, <code>sankey</code>.</p>
 <hr>
 </div>
 </div>

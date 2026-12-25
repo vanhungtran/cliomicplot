@@ -382,6 +382,24 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | **Clade-Collapsed Tree** | **Edge-Bundling Network** | **Clinical Sankey Flow** |
 | [![CladeTree](man/figures/clade_tree.png)](man/figures/clade_tree.png) | [![EdgeBundling](man/figures/edge_bundling.png)](man/figures/edge_bundling.png) | [![Sankey](man/figures/sankey.png)](man/figures/sankey.png) |
 
+### Clinical Trial & Crossover Reporting
+
+End-to-end clinical trial figures via `generate_demo_clinical_trial()` and six dedicated types: cumulative response (`ecdf`), individual patient trajectories (`spaghetti`), stacked sub-scores (`stacked_bar`), multi-endpoint bars (`grouped_bar`), adverse event SOC bubbles (`ae_bubble`), and safety laboratory reference-range trajectories (`lab_shift`):
+
+| | |
+|:---:|:---:|
+| **Clinical Trial 6-Panel Suite** | **Biologics Contrast Palette (`"biologics"`)** |
+| [![Clinical Trial Suite](man/figures/clinical_trial_suite.png)](man/figures/clinical_trial_suite.png) | [![Biologics Palette](man/figures/biologics_palette_showcase.png)](man/figures/biologics_palette_showcase.png) |
+
+### Multi-Omics Prediction, Causal Mediation & Clonal Evolution
+
+Integrated multi-omics biomarker discovery (`lefse`), causal mediation triangles (`mediation`), model calibration (`calibration`), decision curve analysis (`dca`), regression with bottom-anchored KDE (`obs_pred`, `importance`, `reg_kde`), and 5-mode tumor evolutionary fishplots (`fishplot` + `generate_demo_evolution_modes()`):
+
+| | | |
+|:---:|:---:|:---:|
+| **Multi-Omics & ML Evaluation** | **Regression, Importance & KDE** | **Tumor Evolution Modes** |
+| [![MultiOmics Suite](man/figures/multiomics_prediction_suite.png)](man/figures/multiomics_prediction_suite.png) | [![Reg KDE 4-Panel](man/figures/reg_kde_4panel.png)](man/figures/reg_kde_4panel.png) | [![Evolution Modes](man/figures/evolution_modes.png)](man/figures/evolution_modes.png) |
+
 ### R Graph Gallery Favorites
 
 | | | |
@@ -393,7 +411,7 @@ New ecological co-occurrence network architectures, keystone topological role cl
 | **Parallel Coords** | **Waffle** | |
 | [![Parallel](man/figures/parallel.png)](man/figures/parallel.png) | [![Waffle](man/figures/waffle.png)](man/figures/waffle.png) | |
 
-Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`, `radial_bubble`, `intervention_heatmap`, `event_matrix`, `clade_tree`, `edge_bundling`, `sankey`.
+Full list: `points`, `jitter`, `barplot`, `lines`, `histogram`, `density`, `errorbar`, `ribbon`, `boxplot`, `violin`, `ridge`, `volcano`, `forest`, `km`, `competing_risks`, `waterfall`, `swimmer`, `heatmap`, `pca`, `ma`, `correlation`, `text`, `bubble`, `bubble_heatmap`, `lm`, `loess`, `spineplot`, `rug`, `abline`, `qq`, `raincloud`, `dumbbell`, `lollipop`, `beeswarm`, `radar`, `alluvial`, `waffle`, `chord`, `treemap`, `streamgraph`, `connected`, `circular_bar`, `density2d`, `parallel`, `dendrogram`, `trials`, `infobar`, `rankabundance`, `pattern`, `deg_compare`, `roc`, `obs_pred`, `importance`, `reg_kde`, `ecdf`, `spaghetti`, `ae_bubble`, `lab_shift`, `stacked_bar`, `grouped_bar`, `lefse`, `mediation`, `dca`, `calibration`, `fishplot`, `phylo_tree`, `gsea`, `upset`, `venn`, `slope`, `confusion`, `donut`, `manhattan`, `bubble_matrix`, `sharing_heatmap`, `module_compare`, `cross_network`, `module_trait`, `module_env`, `zipi`, `mantel_triangle`, `polygon_network`, `bipartite`, `edge_dynamics`, `pie_scatter`, `pca_pie`, `radial_bubble`, `intervention_heatmap`, `event_matrix`, `clade_tree`, `edge_bundling`, `sankey`.
 
 ---
 
